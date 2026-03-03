@@ -1,7 +1,7 @@
 
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "./product-card";
@@ -14,7 +14,19 @@ interface ProductSectionProps {
 }
 
 export function ProductSection({ title, subtitle, limit = 6 }: ProductSectionProps) {
-  const products = PlaceHolderImages.filter(p => p.id.startsWith("prod-")).slice(0, limit);
+  const [products, setProducts] = useState<any[]>([]);
+
+  useEffect(() => {
+    // Generate random data only on the client after hydration to avoid mismatch
+    const baseProducts = PlaceHolderImages.filter(p => p.id.startsWith("prod-")).slice(0, limit);
+    const enrichedProducts = baseProducts.map((prod) => ({
+      ...prod,
+      price: Math.floor(Math.random() * 50000) + 1000,
+      originalPrice: Math.floor(Math.random() * 60000) + 51000,
+      discount: Math.floor(Math.random() * 40) + 10,
+    }));
+    setProducts(enrichedProducts);
+  }, [limit]);
 
   return (
     <section className="container mx-auto px-4 py-8">
@@ -29,15 +41,15 @@ export function ProductSection({ title, subtitle, limit = 6 }: ProductSectionPro
         </Button>
       </div>
       
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
-        {products.map((prod, idx) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 min-h-[300px]">
+        {products.map((prod) => (
           <ProductCard
             key={prod.id}
             id={prod.id}
             title={prod.description}
-            price={Math.floor(Math.random() * 50000) + 1000}
-            originalPrice={Math.floor(Math.random() * 60000) + 51000}
-            discount={Math.floor(Math.random() * 40) + 10}
+            price={prod.price}
+            originalPrice={prod.originalPrice}
+            discount={prod.discount}
             imageUrl={prod.imageUrl}
             imageHint={prod.imageHint}
           />
