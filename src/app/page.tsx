@@ -14,9 +14,14 @@ export default function Home() {
         {/* Hero Section */}
         <section className="relative py-24 md:py-36 overflow-hidden bg-primary text-primary-foreground">
           <div className="container mx-auto px-4 relative z-10 text-center">
-            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
-              CampusFinder
-            </h1>
+            <div className="flex flex-col items-center mb-6">
+              <div className="bg-white text-primary p-4 rounded-3xl mb-6 shadow-2xl animate-bounce">
+                <MapPin className="h-12 w-12 md:h-16 md:w-16" />
+              </div>
+              <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight">
+                CampusFinder
+              </h1>
+            </div>
             <p className="text-xl md:text-2xl opacity-90 max-w-2xl mx-auto mb-12 font-medium">
               From lost to found in one place
             </p>

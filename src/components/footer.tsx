@@ -10,7 +10,12 @@ export function Footer() {
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="col-span-1 md:col-span-1">
-            <h3 className="text-2xl font-black text-primary mb-6 tracking-tighter">CampusFinder</h3>
+            <div className="flex items-center space-x-2 mb-6">
+              <div className="bg-primary text-primary-foreground p-1 rounded-lg">
+                <MapPin className="h-5 w-5" />
+              </div>
+              <h3 className="text-2xl font-black text-primary tracking-tighter">CampusFinder</h3>
+            </div>
             <p className="text-sm text-muted-foreground leading-relaxed mb-6">
               Reuniting the campus community with lost belongings. Fast, secure, and community-driven.
             </p>

@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Search, User, Menu, Bell } from "lucide-react";
+import { Search, User, Menu, Bell, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -17,6 +17,9 @@ export function Navbar() {
 
         {/* Logo */}
         <Link href="/" className="flex items-center space-x-2 mr-8 group">
+          <div className="bg-primary text-primary-foreground p-1.5 rounded-xl shadow-sm group-hover:scale-110 transition-transform">
+            <MapPin className="h-6 w-6" />
+          </div>
           <div className="text-2xl font-black tracking-tighter text-primary">
             CampusFinder
           </div>
