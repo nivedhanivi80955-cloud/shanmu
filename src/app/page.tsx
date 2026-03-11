@@ -50,9 +50,9 @@ export default function Home() {
               
               <Button 
                 size="lg" 
-                className="h-16 w-full text-lg font-bold rounded-2xl border-b-4 border-white/20 bg-white/10 backdrop-blur-md hover:bg-white/15 active:border-b-0 active:translate-y-1 transition-all duration-75 text-white shadow-[0_8px_0_rgba(255,255,255,0.1)] active:shadow-none"
+                className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(120,53,15)] hover:shadow-[0_10px_0_rgb(120,53,15)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-amber-500 to-amber-700 text-white border-b-4 border-amber-900"
               >
-                <Clock className="mr-2 h-6 w-6 text-accent" />
+                <Clock className="mr-2 h-6 w-6" />
                 Recent Found Items
               </Button>
             </div>
