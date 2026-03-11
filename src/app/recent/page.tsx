@@ -8,7 +8,6 @@ import { ArrowLeft, MapPin, Calendar, Clock } from "lucide-react";
 import { collection, query, orderBy } from "firebase/firestore";
 import { useFirestore, useCollection } from "@/firebase";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 
 export default function RecentPage() {
   const db = useFirestore();
@@ -88,15 +87,6 @@ export default function RecentPage() {
                         <Clock className="h-3.5 w-3.5 mr-1 text-teal-400" />
                         {item.createdAt?.toDate ? item.createdAt.toDate().toLocaleDateString() : "Recently"}
                       </div>
-                      {item.isExample ? (
-                        <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30 px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest">
-                          Example
-                        </Badge>
-                      ) : (
-                        <Badge className="bg-teal-500/20 text-teal-400 border-teal-500/30 px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest">
-                          Verified
-                        </Badge>
-                      )}
                     </div>
                     <CardTitle className="text-3xl font-brand font-bold text-white group-hover:text-teal-400 transition-colors">
                       {item.itemName}
