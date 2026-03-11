@@ -1,28 +1,28 @@
 {
   "placeholderImages": [
     {
+      "id": "found-airpods",
+      "description": "White AirPods Pro in a charging case.",
+      "imageUrl": "https://picsum.photos/seed/airpods1/600/400",
+      "imageHint": "airpods case"
+    },
+    {
+      "id": "found-watch",
+      "description": "Black smart watch with a silicone band.",
+      "imageUrl": "https://picsum.photos/seed/watch2/600/400",
+      "imageHint": "smart watch"
+    },
+    {
+      "id": "found-chain",
+      "description": "Silver neck chain found near the gymnasium.",
+      "imageUrl": "https://picsum.photos/seed/chain3/600/400",
+      "imageHint": "silver chain"
+    },
+    {
       "id": "found-keys",
-      "description": "Set of keys with a blue university lanyard found near the library.",
+      "description": "Set of keys with a blue university lanyard.",
       "imageUrl": "https://picsum.photos/seed/keys123/600/400",
       "imageHint": "keys lanyard"
-    },
-    {
-      "id": "found-wallet",
-      "description": "Brown leather wallet found in the cafeteria. Contains several cards.",
-      "imageUrl": "https://picsum.photos/seed/wallet456/600/400",
-      "imageHint": "brown wallet"
-    },
-    {
-      "id": "found-umbrella",
-      "description": "Black foldable umbrella left in the lecture hall 101.",
-      "imageUrl": "https://picsum.photos/seed/umbrella789/600/400",
-      "imageHint": "black umbrella"
-    },
-    {
-      "id": "found-laptop",
-      "description": "Silver laptop charger found in the student lounge.",
-      "imageUrl": "https://picsum.photos/seed/charger012/600/400",
-      "imageHint": "laptop charger"
     }
   ]
 }

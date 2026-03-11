@@ -6,8 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { Button } from "@/components/ui/button";
-import { ArrowLeft, MapPin, Calendar, Clock, PackageSearch, ExternalLink } from "lucide-react";
+import { ArrowLeft, MapPin, Calendar, Clock } from "lucide-react";
 import { collection, query, orderBy } from "firebase/firestore";
 import { useFirestore, useCollection } from "@/firebase";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -24,35 +23,35 @@ export default function RecentPage() {
 
   const { data: foundItems, loading } = useCollection(foundItemsQuery);
 
-  // Example items to show if the database is empty
+  // Updated example items as requested
   const exampleItems = [
     {
-      id: "ex1",
-      itemName: "Silver AirPods Pro",
-      description: "Found in a white charging case. Picked up near the Basketball Court during the evening session.",
-      location: "Basketball Court Area",
-      dateFound: "2024-05-15",
-      imageUrl: PlaceHolderImages.find(p => p.id === "found-laptop")?.imageUrl || "https://picsum.photos/seed/airpods/600/400",
+      id: "ex-airpods",
+      itemName: "AirPods Pro",
+      description: "Found in a white charging case. Left on a table in the quiet study zone.",
+      location: "Main Library - Quiet Zone",
+      dateFound: "2024-05-18",
+      imageUrl: PlaceHolderImages.find(p => p.id === "found-airpods")?.imageUrl || "https://picsum.photos/seed/airpods/600/400",
       createdAt: { toDate: () => new Date() },
       isExample: true
     },
     {
-      id: "ex2",
-      itemName: "Leather Key Organizer",
-      description: "A dark brown leather key holder with about 4 keys and a small USB drive attached.",
-      location: "Main Library - Level 2",
-      dateFound: "2024-05-14",
-      imageUrl: PlaceHolderImages.find(p => p.id === "found-keys")?.imageUrl || "https://picsum.photos/seed/keys/600/400",
+      id: "ex-watch",
+      itemName: "Smart Watch",
+      description: "Black smart watch with a dark grey sport band. Still powered on.",
+      location: "Campus Gym - Locker Room",
+      dateFound: "2024-05-17",
+      imageUrl: PlaceHolderImages.find(p => p.id === "found-watch")?.imageUrl || "https://picsum.photos/seed/watch/600/400",
       createdAt: { toDate: () => new Date() },
       isExample: true
     },
     {
-      id: "ex3",
-      itemName: "Black North Face Umbrella",
-      description: "Large foldable umbrella. Left behind after the sudden rain on Tuesday afternoon.",
-      location: "Engineering Block Cafe",
-      dateFound: "2024-05-12",
-      imageUrl: PlaceHolderImages.find(p => p.id === "found-umbrella")?.imageUrl || "https://picsum.photos/seed/umbrella/600/400",
+      id: "ex-chain",
+      itemName: "Silver Chain",
+      description: "A thin silver neck chain with a small geometric pendant.",
+      location: "Engineering Quad Fountain",
+      dateFound: "2024-05-16",
+      imageUrl: PlaceHolderImages.find(p => p.id === "found-chain")?.imageUrl || "https://picsum.photos/seed/chain/600/400",
       createdAt: { toDate: () => new Date() },
       isExample: true
     }
@@ -76,7 +75,7 @@ export default function RecentPage() {
                 All Found Items
               </h1>
               <p className="text-muted-foreground text-lg max-w-2xl font-brand">
-                Browse the collection of recovered items. If you recognize something, click to view details and start the verification process.
+                Browse all items found across campus. If you recognize something, please contact the student union with proof of ownership.
               </p>
             </div>
           </div>
@@ -84,7 +83,7 @@ export default function RecentPage() {
           {loading ? (
             <div className="flex flex-col items-center justify-center py-32">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mb-4" />
-              <p className="text-muted-foreground font-brand">Searching campus records...</p>
+              <p className="text-muted-foreground font-brand">Searching records...</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -96,7 +95,6 @@ export default function RecentPage() {
                       alt={item.itemName}
                       fill
                       className="object-cover group-hover:scale-110 transition-transform duration-500"
-                      data-ai-hint="found item"
                     />
                     <div className="absolute top-4 left-4">
                       {item.isExample ? (
@@ -139,14 +137,9 @@ export default function RecentPage() {
                         <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center mr-3 group-hover:bg-teal-500/20 transition-colors">
                           <Calendar className="h-4 w-4 text-teal-400" />
                         </div>
-                        <span className="font-brand font-medium">Found: {new Date(item.dateFound).toLocaleDateString()}</span>
+                        <span className="font-brand font-medium">Found: {item.dateFound ? new Date(item.dateFound).toLocaleDateString() : "Unknown"}</span>
                       </div>
                     </div>
-
-                    <Button className="w-full mt-6 rounded-xl h-12 font-bold bg-white/5 hover:bg-teal-500 hover:text-white border border-white/10 hover:border-transparent transition-all group/btn">
-                      Claim This Item
-                      <ExternalLink className="ml-2 h-4 w-4 opacity-0 group-hover/btn:opacity-100 transition-opacity" />
-                    </Button>
                   </CardContent>
                 </Card>
               ))}
