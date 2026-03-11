@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Facebook, Twitter, Instagram, Github, MapPin, Mail, Phone } from "lucide-react";
+import { Facebook, Twitter, Instagram, Github, Binoculars, Mail, Phone, MapPin } from "lucide-react";
 
 export function Footer() {
   return (
@@ -11,8 +11,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="col-span-1 md:col-span-1">
             <div className="flex items-center space-x-2 mb-6">
-              <div className="bg-primary text-primary-foreground p-1 rounded-lg">
-                <MapPin className="h-5 w-5" />
+              <div className="bg-primary text-primary-foreground p-1.5 rounded-lg">
+                <Binoculars className="h-5 w-5" />
               </div>
               <h3 className="text-2xl font-black text-primary tracking-tighter">CampusFinder</h3>
             </div>
