@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -11,10 +10,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { ArrowLeft, PlusCircle, Info, Calendar, Camera, Phone, Send, MapPin, Loader2 } from "lucide-react";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { collection, addDoc, serverTimestamp, doc } from "firebase/firestore";
 import { useFirestore } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { toast } from "@/hooks/use-toast";
+import { errorEmitter } from "@/firebase/error-emitter";
+import { FirestorePermissionError, type SecurityRuleContext } from "@/firebase/errors";
 
 export default function ReportFoundPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -27,32 +28,37 @@ export default function ReportFoundPage() {
 
     setIsSubmitting(true);
     const formData = new FormData(e.currentTarget);
+    const itemData = {
+      itemName: formData.get("itemName"),
+      description: formData.get("description"),
+      location: formData.get("location"),
+      dateFound: formData.get("dateFound"),
+      contact: formData.get("contact"),
+      createdAt: serverTimestamp(),
+    };
     
-    try {
-      await addDoc(collection(db, "found_items"), {
-        itemName: formData.get("itemName"),
-        description: formData.get("description"),
-        location: formData.get("location"),
-        dateFound: formData.get("dateFound"),
-        contact: formData.get("contact"),
-        createdAt: serverTimestamp(),
-      });
+    const collectionRef = collection(db, "found_items");
 
-      toast({
-        title: "Success!",
-        description: "Your found item report has been submitted.",
+    addDoc(collectionRef, itemData)
+      .then(() => {
+        toast({
+          title: "Success!",
+          description: "Your found item report has been submitted.",
+        });
+        router.push("/recent");
+      })
+      .catch(async (serverError) => {
+        const permissionError = new FirestorePermissionError({
+          path: collectionRef.path,
+          operation: 'create',
+          requestResourceData: itemData,
+        } satisfies SecurityRuleContext);
+
+        errorEmitter.emit('permission-error', permissionError);
+      })
+      .finally(() => {
+        setIsSubmitting(false);
       });
-      router.push("/recent");
-    } catch (error) {
-      console.error("Error submitting report:", error);
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description: "Failed to submit report. Please try again.",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
   };
 
   return (
@@ -103,7 +109,7 @@ export default function ReportFoundPage() {
                   <Textarea 
                     id="description" 
                     name="description"
-                    placeholder="Details: Brand, Colour, Special Marks (e.g. 'Samsung earbuds, white case, slightly yellowed')" 
+                    placeholder="Details: Brand, Colour, Special Marks" 
                     className="min-h-[120px] bg-white/5 border-white/10 focus:ring-primary rounded-xl resize-none"
                     required
                   />

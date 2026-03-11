@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -9,12 +9,55 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { ArrowLeft, Tag, Info, Calendar, Camera, Phone, Send } from "lucide-react";
+import { ArrowLeft, Tag, Info, Calendar, Camera, Phone, Send, Loader2 } from "lucide-react";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { useFirestore } from "@/firebase";
+import { useRouter } from "next/navigation";
+import { toast } from "@/hooks/use-toast";
+import { errorEmitter } from "@/firebase/error-emitter";
+import { FirestorePermissionError, type SecurityRuleContext } from "@/firebase/errors";
 
 export default function ReportLostPage() {
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const db = useFirestore();
+  const router = useRouter();
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    alert("Report submitted successfully! Keep an eye on your notifications.");
+    if (!db) return;
+
+    setIsSubmitting(true);
+    const formData = new FormData(e.currentTarget);
+    const itemData = {
+      itemName: formData.get("itemName"),
+      description: formData.get("description"),
+      dateLost: formData.get("dateLost"),
+      contact: formData.get("contact"),
+      createdAt: serverTimestamp(),
+    };
+    
+    const collectionRef = collection(db, "lost_items");
+
+    addDoc(collectionRef, itemData)
+      .then(() => {
+        toast({
+          title: "Success!",
+          description: "Your lost item report has been submitted.",
+        });
+        router.push("/");
+      })
+      .catch(async (serverError) => {
+        const permissionError = new FirestorePermissionError({
+          path: collectionRef.path,
+          operation: 'create',
+          requestResourceData: itemData,
+        } satisfies SecurityRuleContext);
+
+        errorEmitter.emit('permission-error', permissionError);
+      })
+      .finally(() => {
+        setIsSubmitting(false);
+      });
   };
 
   return (
@@ -49,6 +92,7 @@ export default function ReportLostPage() {
                   </Label>
                   <Input 
                     id="itemName" 
+                    name="itemName"
                     placeholder="e.g. Blue Hydro Flask, Silver AirPods Pro" 
                     className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
                     required
@@ -63,7 +107,8 @@ export default function ReportLostPage() {
                   </Label>
                   <Textarea 
                     id="description" 
-                    placeholder="Provide details: Brand, Colour, Special Marks (e.g. 'Apple brand, Space Gray color, small scratch on the left side')" 
+                    name="description"
+                    placeholder="Provide details: Brand, Colour, Special Marks" 
                     className="min-h-[120px] bg-white/5 border-white/10 focus:ring-primary rounded-xl resize-none"
                     required
                   />
@@ -77,13 +122,14 @@ export default function ReportLostPage() {
                   </Label>
                   <Input 
                     id="dateLost" 
+                    name="dateLost"
                     type="date"
                     className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl text-white"
                     required
                   />
                 </div>
 
-                {/* Image Upload */}
+                {/* Image Upload Placeholder */}
                 <div className="space-y-3">
                   <Label htmlFor="image" className="text-base font-semibold text-white flex items-center">
                     <Camera className="mr-2 h-4 w-4 text-rose-400" />
@@ -107,6 +153,7 @@ export default function ReportLostPage() {
                   </Label>
                   <Input 
                     id="contact" 
+                    name="contact"
                     placeholder="Email or Phone Number" 
                     className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
                     required
@@ -118,10 +165,15 @@ export default function ReportLostPage() {
                   <Button 
                     type="submit"
                     size="lg" 
+                    disabled={isSubmitting}
                     className="h-16 w-full text-xl font-bold rounded-2xl shadow-[0_8px_0_rgb(220,130,150)] hover:shadow-[0_10px_0_rgb(220,130,150)] active:shadow-none active:translate-y-2 transition-all duration-75 group bg-gradient-to-b from-rose-300 to-rose-400 border-b-4 border-rose-500 text-white"
                   >
-                    <Send className="mr-2 h-6 w-6" />
-                    Submit Report
+                    {isSubmitting ? (
+                      <Loader2 className="mr-2 h-6 w-6 animate-spin" />
+                    ) : (
+                      <Send className="mr-2 h-6 w-6" />
+                    )}
+                    {isSubmitting ? "Submitting..." : "Submit Report"}
                   </Button>
                 </div>
               </form>
