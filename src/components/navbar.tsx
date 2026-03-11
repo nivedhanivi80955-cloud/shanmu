@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Search, User, Menu, Bell, PackageSearch } from "lucide-react";
+import { Search, Menu, Bell, PackageSearch } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -49,11 +49,6 @@ export function Navbar() {
           <Button variant="ghost" size="icon" className="relative rounded-xl h-11 w-11 hover:bg-white/10">
             <Bell className="h-5 w-5" />
             <span className="absolute top-3 right-3 w-2.5 h-2.5 bg-accent rounded-full border-2 border-background animate-pulse" />
-          </Button>
-          <div className="h-8 w-px bg-white/10 mx-2 hidden sm:block" />
-          <Button variant="outline" className="h-11 rounded-xl border-white/10 bg-white/5 hover:bg-white/10 font-bold">
-            <User className="h-5 w-5 mr-2" />
-            Sign In
           </Button>
         </nav>
       </div>
