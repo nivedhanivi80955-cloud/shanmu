@@ -34,10 +34,10 @@ export default function Home() {
               </p>
             </div>
             
-            <div className="flex flex-col justify-center items-center gap-5 max-w-md mx-auto">
+            <div className="flex flex-col justify-center items-center gap-5 max-w-md mx-auto w-full px-4">
               <Button 
                 size="lg" 
-                className="h-16 w-full text-lg font-bold rounded-2xl shadow-2xl shadow-primary/30 hover:scale-[1.02] active:scale-95 transition-all group bg-gradient-to-r from-primary to-primary/80 border-none"
+                className="h-16 w-full text-lg font-bold rounded-2xl shadow-2xl shadow-indigo-500/20 hover:scale-[1.02] active:scale-95 transition-all group bg-gradient-to-r from-indigo-600 to-violet-700 hover:from-indigo-500 hover:to-violet-600 border-none text-white"
               >
                 <Search className="mr-2 h-6 w-6" />
                 Report Lost Item
@@ -46,7 +46,7 @@ export default function Home() {
               
               <Button 
                 size="lg" 
-                className="h-16 w-full text-lg font-bold rounded-2xl shadow-xl shadow-secondary/20 hover:scale-[1.02] active:scale-95 transition-all bg-gradient-to-r from-secondary to-secondary/80 text-secondary-foreground border-none"
+                className="h-16 w-full text-lg font-bold rounded-2xl shadow-xl shadow-emerald-500/20 hover:scale-[1.02] active:scale-95 transition-all bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white border-none"
               >
                 <Plus className="mr-2 h-6 w-6" />
                 Report Found Item
@@ -55,7 +55,7 @@ export default function Home() {
               <Button 
                 size="lg" 
                 variant="ghost" 
-                className="h-16 w-full text-lg font-bold rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md hover:bg-white/10 hover:scale-[1.02] active:scale-95 transition-all text-white"
+                className="h-16 w-full text-lg font-bold rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md hover:bg-white/10 hover:scale-[1.02] active:scale-95 transition-all text-white shadow-lg"
               >
                 <Clock className="mr-2 h-6 w-6 text-accent" />
                 Recent Found Items
