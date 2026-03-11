@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from "react";
@@ -9,8 +10,9 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { ArrowLeft, PlusCircle, Info, Calendar, Camera, Phone, Send, MapPin, Loader2 } from "lucide-react";
-import { collection, addDoc, serverTimestamp, doc } from "firebase/firestore";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ArrowLeft, PlusCircle, Info, Calendar, Phone, Send, MapPin, Loader2, Layers } from "lucide-react";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { useFirestore } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { toast } from "@/hooks/use-toast";
@@ -19,6 +21,7 @@ import { FirestorePermissionError, type SecurityRuleContext } from "@/firebase/e
 
 export default function ReportFoundPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [category, setCategory] = useState("Other");
   const db = useFirestore();
   const router = useRouter();
 
@@ -32,6 +35,7 @@ export default function ReportFoundPage() {
       itemName: formData.get("itemName"),
       description: formData.get("description"),
       location: formData.get("location"),
+      category: category,
       dateFound: formData.get("dateFound"),
       contact: formData.get("contact"),
       createdAt: serverTimestamp(),
@@ -85,19 +89,41 @@ export default function ReportFoundPage() {
             
             <CardContent className="p-8 md:p-12">
               <form onSubmit={handleSubmit} className="space-y-8">
-                {/* Item Name */}
-                <div className="space-y-3">
-                  <Label htmlFor="itemName" className="text-base font-semibold text-white flex items-center">
-                    <PlusCircle className="mr-2 h-4 w-4 text-teal-400" />
-                    Item Name
-                  </Label>
-                  <Input 
-                    id="itemName" 
-                    name="itemName"
-                    placeholder="e.g. Black Umbrella, Keys with a red lanyard" 
-                    className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
-                    required
-                  />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Item Name */}
+                  <div className="space-y-3">
+                    <Label htmlFor="itemName" className="text-base font-semibold text-white flex items-center">
+                      <PlusCircle className="mr-2 h-4 w-4 text-teal-400" />
+                      Item Name
+                    </Label>
+                    <Input 
+                      id="itemName" 
+                      name="itemName"
+                      placeholder="e.g. Black Umbrella" 
+                      className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
+                      required
+                    />
+                  </div>
+
+                  {/* Category */}
+                  <div className="space-y-3">
+                    <Label className="text-base font-semibold text-white flex items-center">
+                      <Layers className="mr-2 h-4 w-4 text-teal-400" />
+                      Category
+                    </Label>
+                    <Select value={category} onValueChange={setCategory}>
+                      <SelectTrigger className="h-12 bg-white/5 border-white/10 rounded-xl text-white">
+                        <SelectValue placeholder="Select category" />
+                      </SelectTrigger>
+                      <SelectContent className="bg-zinc-900 border-white/10 text-white">
+                        <SelectItem value="Electronics">Electronics</SelectItem>
+                        <SelectItem value="Keys">Keys</SelectItem>
+                        <SelectItem value="Accessories">Accessories</SelectItem>
+                        <SelectItem value="Books">Books</SelectItem>
+                        <SelectItem value="Other">Other</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </div>
 
                 {/* Description */}
@@ -124,40 +150,42 @@ export default function ReportFoundPage() {
                   <Input 
                     id="location" 
                     name="location"
-                    placeholder="e.g. Library Level 3, Near the Coffee Shop" 
+                    placeholder="e.g. Library Level 3" 
                     className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
                     required
                   />
                 </div>
 
-                {/* Date Found */}
-                <div className="space-y-3">
-                  <Label htmlFor="dateFound" className="text-base font-semibold text-white flex items-center">
-                    <Calendar className="mr-2 h-4 w-4 text-teal-400" />
-                    Date Found
-                  </Label>
-                  <Input 
-                    id="dateFound" 
-                    name="dateFound"
-                    type="date"
-                    className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl text-white"
-                    required
-                  />
-                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Date Found */}
+                  <div className="space-y-3">
+                    <Label htmlFor="dateFound" className="text-base font-semibold text-white flex items-center">
+                      <Calendar className="mr-2 h-4 w-4 text-teal-400" />
+                      Date Found
+                    </Label>
+                    <Input 
+                      id="dateFound" 
+                      name="dateFound"
+                      type="date"
+                      className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl text-white"
+                      required
+                    />
+                  </div>
 
-                {/* Contact Info */}
-                <div className="space-y-3">
-                  <Label htmlFor="contact" className="text-base font-semibold text-white flex items-center">
-                    <Phone className="mr-2 h-4 w-4 text-teal-400" />
-                    Your Contact Info
-                  </Label>
-                  <Input 
-                    id="contact" 
-                    name="contact"
-                    placeholder="Your Email or Phone (to coordinate return)" 
-                    className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
-                    required
-                  />
+                  {/* Contact Info */}
+                  <div className="space-y-3">
+                    <Label htmlFor="contact" className="text-base font-semibold text-white flex items-center">
+                      <Phone className="mr-2 h-4 w-4 text-teal-400" />
+                      Your Contact Info
+                    </Label>
+                    <Input 
+                      id="contact" 
+                      name="contact"
+                      placeholder="Email or Phone" 
+                      className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
+                      required
+                    />
+                  </div>
                 </div>
 
                 {/* Submit Button */}
@@ -179,12 +207,6 @@ export default function ReportFoundPage() {
               </form>
             </CardContent>
           </Card>
-        </div>
-
-        {/* Decorative Background Elements */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl -z-10 pointer-events-none opacity-10">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-teal-500 rounded-full blur-[120px]" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary rounded-full blur-[120px]" />
         </div>
       </main>
 

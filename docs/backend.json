@@ -9,12 +9,13 @@
         "itemName": { "type": "string" },
         "description": { "type": "string" },
         "location": { "type": "string" },
+        "category": { "type": "string", "enum": ["Electronics", "Keys", "Accessories", "Books", "Other"] },
         "dateFound": { "type": "string", "format": "date" },
         "contact": { "type": "string" },
         "imageUrl": { "type": "string" },
         "createdAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["itemName", "description", "location", "dateFound", "contact"]
+      "required": ["itemName", "description", "location", "category", "dateFound", "contact"]
     },
     "LostItem": {
       "title": "LostItem",
@@ -23,12 +24,13 @@
       "properties": {
         "itemName": { "type": "string" },
         "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["Electronics", "Keys", "Accessories", "Books", "Other"] },
         "dateLost": { "type": "string", "format": "date" },
         "contact": { "type": "string" },
         "imageUrl": { "type": "string" },
         "createdAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["itemName", "description", "dateLost", "contact"]
+      "required": ["itemName", "description", "category", "dateLost", "contact"]
     }
   },
   "auth": {

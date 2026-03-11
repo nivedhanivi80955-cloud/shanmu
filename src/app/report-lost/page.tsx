@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from "react";
@@ -9,7 +10,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { ArrowLeft, Tag, Info, Calendar, Camera, Phone, Send, Loader2 } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ArrowLeft, Tag, Info, Calendar, Phone, Send, Loader2, Layers } from "lucide-react";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { useFirestore } from "@/firebase";
 import { useRouter } from "next/navigation";
@@ -19,6 +21,7 @@ import { FirestorePermissionError, type SecurityRuleContext } from "@/firebase/e
 
 export default function ReportLostPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [category, setCategory] = useState("Other");
   const db = useFirestore();
   const router = useRouter();
 
@@ -31,6 +34,7 @@ export default function ReportLostPage() {
     const itemData = {
       itemName: formData.get("itemName"),
       description: formData.get("description"),
+      category: category,
       dateLost: formData.get("dateLost"),
       contact: formData.get("contact"),
       createdAt: serverTimestamp(),
@@ -84,19 +88,41 @@ export default function ReportLostPage() {
             
             <CardContent className="p-8 md:p-12">
               <form onSubmit={handleSubmit} className="space-y-8">
-                {/* Item Name */}
-                <div className="space-y-3">
-                  <Label htmlFor="itemName" className="text-base font-semibold text-white flex items-center">
-                    <Tag className="mr-2 h-4 w-4 text-rose-400" />
-                    Item Name
-                  </Label>
-                  <Input 
-                    id="itemName" 
-                    name="itemName"
-                    placeholder="e.g. Blue Hydro Flask, Silver AirPods Pro" 
-                    className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
-                    required
-                  />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Item Name */}
+                  <div className="space-y-3">
+                    <Label htmlFor="itemName" className="text-base font-semibold text-white flex items-center">
+                      <Tag className="mr-2 h-4 w-4 text-rose-400" />
+                      Item Name
+                    </Label>
+                    <Input 
+                      id="itemName" 
+                      name="itemName"
+                      placeholder="e.g. Blue Hydro Flask" 
+                      className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
+                      required
+                    />
+                  </div>
+
+                  {/* Category */}
+                  <div className="space-y-3">
+                    <Label className="text-base font-semibold text-white flex items-center">
+                      <Layers className="mr-2 h-4 w-4 text-rose-400" />
+                      Category
+                    </Label>
+                    <Select value={category} onValueChange={setCategory}>
+                      <SelectTrigger className="h-12 bg-white/5 border-white/10 rounded-xl text-white">
+                        <SelectValue placeholder="Select category" />
+                      </SelectTrigger>
+                      <SelectContent className="bg-zinc-900 border-white/10 text-white">
+                        <SelectItem value="Electronics">Electronics</SelectItem>
+                        <SelectItem value="Keys">Keys</SelectItem>
+                        <SelectItem value="Accessories">Accessories</SelectItem>
+                        <SelectItem value="Books">Books</SelectItem>
+                        <SelectItem value="Other">Other</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </div>
 
                 {/* Description */}
@@ -114,50 +140,36 @@ export default function ReportLostPage() {
                   />
                 </div>
 
-                {/* Date Lost */}
-                <div className="space-y-3">
-                  <Label htmlFor="dateLost" className="text-base font-semibold text-white flex items-center">
-                    <Calendar className="mr-2 h-4 w-4 text-rose-400" />
-                    Date Lost
-                  </Label>
-                  <Input 
-                    id="dateLost" 
-                    name="dateLost"
-                    type="date"
-                    className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl text-white"
-                    required
-                  />
-                </div>
-
-                {/* Image Upload Placeholder */}
-                <div className="space-y-3">
-                  <Label htmlFor="image" className="text-base font-semibold text-white flex items-center">
-                    <Camera className="mr-2 h-4 w-4 text-rose-400" />
-                    Upload Image (Optional)
-                  </Label>
-                  <div className="relative group cursor-pointer">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Date Lost */}
+                  <div className="space-y-3">
+                    <Label htmlFor="dateLost" className="text-base font-semibold text-white flex items-center">
+                      <Calendar className="mr-2 h-4 w-4 text-rose-400" />
+                      Date Lost
+                    </Label>
                     <Input 
-                      id="image" 
-                      type="file"
-                      accept="image/*"
-                      className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-rose-500/20 file:text-rose-400 hover:file:bg-rose-500/30 transition-all"
+                      id="dateLost" 
+                      name="dateLost"
+                      type="date"
+                      className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl text-white"
+                      required
                     />
                   </div>
-                </div>
 
-                {/* Contact Info */}
-                <div className="space-y-3">
-                  <Label htmlFor="contact" className="text-base font-semibold text-white flex items-center">
-                    <Phone className="mr-2 h-4 w-4 text-rose-400" />
-                    Contact Information
-                  </Label>
-                  <Input 
-                    id="contact" 
-                    name="contact"
-                    placeholder="Email or Phone Number" 
-                    className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
-                    required
-                  />
+                  {/* Contact Info */}
+                  <div className="space-y-3">
+                    <Label htmlFor="contact" className="text-base font-semibold text-white flex items-center">
+                      <Phone className="mr-2 h-4 w-4 text-rose-400" />
+                      Contact Information
+                    </Label>
+                    <Input 
+                      id="contact" 
+                      name="contact"
+                      placeholder="Email or Phone Number" 
+                      className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
+                      required
+                    />
+                  </div>
                 </div>
 
                 {/* Submit Button */}
@@ -179,12 +191,6 @@ export default function ReportLostPage() {
               </form>
             </CardContent>
           </Card>
-        </div>
-
-        {/* Decorative Background Elements */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl -z-10 pointer-events-none opacity-10">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-rose-500 rounded-full blur-[120px]" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary rounded-full blur-[120px]" />
         </div>
       </main>
 
