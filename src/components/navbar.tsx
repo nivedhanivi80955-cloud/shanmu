@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-50 w-full bg-white border-b shadow-sm">
+    <header className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b shadow-sm">
       <div className="container mx-auto flex h-16 items-center px-4 md:px-6">
         {/* Mobile Menu */}
         <Button variant="ghost" size="icon" className="mr-2 md:hidden">
@@ -27,27 +27,25 @@ export function Navbar() {
           <Input
             type="search"
             placeholder="Search for lost items..."
-            className="w-full bg-muted/50 border-none focus-visible:ring-primary pl-10"
+            className="w-full bg-muted border-none focus-visible:ring-primary pl-10 h-10 rounded-full"
           />
           <Search className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
         </div>
 
         {/* Actions */}
-        <nav className="flex items-center space-x-4 md:ml-8">
-          <Link href="/lost" className="hidden lg:block text-sm font-semibold hover:text-primary transition-colors">
-            Lost Items
+        <nav className="flex items-center space-x-2 md:ml-8">
+          <Link href="/lost-items" className="hidden lg:block">
+            <Button variant="ghost" className="text-sm font-semibold">Lost</Button>
           </Link>
-          <Link href="/found" className="hidden lg:block text-sm font-semibold hover:text-primary transition-colors">
-            Found Items
+          <Link href="/found-items" className="hidden lg:block">
+            <Button variant="ghost" className="text-sm font-semibold">Found</Button>
           </Link>
-          <Button variant="ghost" size="icon" className="relative">
+          <Button variant="ghost" size="icon" className="relative rounded-full">
             <Bell className="h-5 w-5" />
-            <span className="absolute top-2 right-2 w-2 h-2 bg-destructive rounded-full" />
+            <span className="absolute top-2 right-2 w-2 h-2 bg-destructive rounded-full border-2 border-white" />
           </Button>
-          <Button variant="primary" className="hidden sm:flex rounded-full px-6 font-bold">
-            Post an Item
-          </Button>
-          <Button variant="ghost" size="icon" className="rounded-full border">
+          <div className="h-6 w-px bg-border mx-2 hidden sm:block" />
+          <Button variant="ghost" size="icon" className="rounded-full border shadow-sm">
             <User className="h-5 w-5" />
           </Button>
         </nav>

@@ -2,57 +2,72 @@
 
 import React from "react";
 import Link from "next/link";
-import { Facebook, Twitter, Instagram, Github } from "lucide-react";
+import { Facebook, Twitter, Instagram, Github, MapPin, Mail, Phone } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="w-full bg-white border-t py-12">
+    <footer className="w-full bg-white border-t py-16">
       <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="col-span-1 md:col-span-1">
-            <h3 className="text-2xl font-black text-primary mb-4">CampusFinder</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Empowering students to find what they've lost and help others do the same. Built for the modern campus community.
+            <h3 className="text-2xl font-black text-primary mb-6 tracking-tighter">CampusFinder</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+              Reuniting the campus community with lost belongings. Fast, secure, and community-driven.
             </p>
+            <div className="space-y-3">
+              <div className="flex items-center text-sm text-muted-foreground">
+                <MapPin className="h-4 w-4 mr-2 text-primary" />
+                Main Campus Student Union
+              </div>
+              <div className="flex items-center text-sm text-muted-foreground">
+                <Mail className="h-4 w-4 mr-2 text-primary" />
+                support@campusfinder.edu
+              </div>
+            </div>
           </div>
           <div>
-            <h4 className="font-bold mb-4">Quick Links</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/lost" className="hover:text-primary">Lost Something</Link></li>
-              <li><Link href="/found" className="hover:text-primary">Found Something</Link></li>
-              <li><Link href="/map" className="hover:text-primary">Campus Map</Link></li>
-              <li><Link href="/guidelines" className="hover:text-primary">Safety Guidelines</Link></li>
+            <h4 className="font-bold mb-6 text-foreground">Services</h4>
+            <ul className="space-y-3 text-sm text-muted-foreground">
+              <li><Link href="/report-lost" className="hover:text-primary transition-colors">Report Lost Item</Link></li>
+              <li><Link href="/report-found" className="hover:text-primary transition-colors">Report Found Item</Link></li>
+              <li><Link href="/recent" className="hover:text-primary transition-colors">Recent Finds</Link></li>
+              <li><Link href="/map" className="hover:text-primary transition-colors">Interactive Map</Link></li>
             </ul>
           </div>
           <div>
-            <h4 className="font-bold mb-4">Support</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/faq" className="hover:text-primary">FAQs</Link></li>
-              <li><Link href="/contact" className="hover:text-primary">Contact Us</Link></li>
-              <li><Link href="/privacy" className="hover:text-primary">Privacy Policy</Link></li>
-              <li><Link href="/terms" className="hover:text-primary">Terms of Service</Link></li>
+            <h4 className="font-bold mb-6 text-foreground">Community</h4>
+            <ul className="space-y-3 text-sm text-muted-foreground">
+              <li><Link href="/guidelines" className="hover:text-primary transition-colors">Safety Guidelines</Link></li>
+              <li><Link href="/faq" className="hover:text-primary transition-colors">How it Works</Link></li>
+              <li><Link href="/contact" className="hover:text-primary transition-colors">Student Support</Link></li>
+              <li><Link href="/policy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
             </ul>
           </div>
           <div>
-            <h4 className="font-bold mb-4">Follow Us</h4>
-            <div className="flex space-x-4">
-              <Link href="#" className="p-2 bg-muted rounded-full hover:bg-primary hover:text-white transition-colors">
-                <Facebook className="h-5 w-5" />
-              </Link>
-              <Link href="#" className="p-2 bg-muted rounded-full hover:bg-primary hover:text-white transition-colors">
+            <h4 className="font-bold mb-6 text-foreground">Connect</h4>
+            <div className="flex space-x-3">
+              <Link href="#" className="p-2.5 bg-muted rounded-xl hover:bg-primary hover:text-white transition-all">
                 <Twitter className="h-5 w-5" />
               </Link>
-              <Link href="#" className="p-2 bg-muted rounded-full hover:bg-primary hover:text-white transition-colors">
+              <Link href="#" className="p-2.5 bg-muted rounded-xl hover:bg-primary hover:text-white transition-all">
                 <Instagram className="h-5 w-5" />
               </Link>
-              <Link href="#" className="p-2 bg-muted rounded-full hover:bg-primary hover:text-white transition-colors">
+              <Link href="#" className="p-2.5 bg-muted rounded-xl hover:bg-primary hover:text-white transition-all">
                 <Github className="h-5 w-5" />
               </Link>
             </div>
+            <p className="mt-6 text-xs text-muted-foreground">
+              Built by students for students.
+            </p>
           </div>
         </div>
-        <div className="border-t pt-8 text-center text-xs text-muted-foreground">
+        <div className="border-t pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
           <p>© {new Date().getFullYear()} CampusFinder. All rights reserved.</p>
+          <div className="flex space-x-6">
+            <Link href="/terms" className="hover:text-primary">Terms</Link>
+            <Link href="/privacy" className="hover:text-primary">Privacy</Link>
+            <Link href="/cookies" className="hover:text-primary">Cookies</Link>
+          </div>
         </div>
       </div>
     </footer>
