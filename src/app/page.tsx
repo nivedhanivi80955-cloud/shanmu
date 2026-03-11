@@ -44,21 +44,25 @@ export default function Home() {
                 </Button>
               </Link>
               
-              <Button 
-                size="lg" 
-                className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(150,210,200)] hover:shadow-[0_10px_0_rgb(150,210,200)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-teal-200 to-teal-300 text-teal-950 border-b-4 border-teal-400"
-              >
-                <PlusCircle className="mr-2 h-6 w-6" />
-                Report Found Item
-              </Button>
+              <Link href="/report-found" className="w-full">
+                <Button 
+                  size="lg" 
+                  className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(150,210,200)] hover:shadow-[0_10px_0_rgb(150,210,200)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-teal-200 to-teal-300 text-teal-950 border-b-4 border-teal-400"
+                >
+                  <PlusCircle className="mr-2 h-6 w-6" />
+                  Report Found Item
+                </Button>
+              </Link>
               
-              <Button 
-                size="lg" 
-                className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(180,180,240)] hover:shadow-[0_10px_0_rgb(180,180,240)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-indigo-200 to-indigo-300 text-indigo-950 border-b-4 border-indigo-400"
-              >
-                <History className="mr-2 h-6 w-6" />
-                Recent Found Items
-              </Button>
+              <Link href="/recent" className="w-full">
+                <Button 
+                  size="lg" 
+                  className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(180,180,240)] hover:shadow-[0_10px_0_rgb(180,180,240)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-indigo-200 to-indigo-300 text-indigo-950 border-b-4 border-indigo-400"
+                >
+                  <History className="mr-2 h-6 w-6" />
+                  Recent Found Items
+                </Button>
+              </Link>
             </div>
           </div>
           
