@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -131,7 +130,7 @@ export default function ReportFoundPage() {
                   <Button 
                     type="submit"
                     size="lg" 
-                    className="h-16 w-full text-xl font-bold rounded-2xl shadow-[0_8px_0_rgb(150,210,200)] hover:shadow-[0_10px_0_rgb(150,210,200)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-teal-200 to-teal-300 text-teal-950 border-b-4 border-teal-400"
+                    className="h-16 w-full text-xl font-bold rounded-2xl shadow-[0_8px_0_rgb(40,140,130)] hover:shadow-[0_10px_0_rgb(40,140,130)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-teal-400 to-teal-500 text-white border-b-4 border-teal-600"
                   >
                     <Send className="mr-2 h-6 w-6" />
                     Submit Found Item
