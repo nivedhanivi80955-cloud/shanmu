@@ -1,0 +1,47 @@
+
+{
+  "entities": {
+    "FoundItem": {
+      "title": "FoundItem",
+      "description": "Information about an item found on campus.",
+      "type": "object",
+      "properties": {
+        "itemName": { "type": "string" },
+        "description": { "type": "string" },
+        "location": { "type": "string" },
+        "dateFound": { "type": "string", "format": "date" },
+        "contact": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemName", "description", "location", "dateFound", "contact"]
+    },
+    "LostItem": {
+      "title": "LostItem",
+      "description": "Information about an item lost on campus.",
+      "type": "object",
+      "properties": {
+        "itemName": { "type": "string" },
+        "description": { "type": "string" },
+        "dateLost": { "type": "string", "format": "date" },
+        "contact": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemName", "description", "dateLost", "contact"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/found_items/{itemId}": {
+      "schema": { "$ref": "#/entities/FoundItem" },
+      "description": "Collection of items found on campus."
+    },
+    "/lost_items/{itemId}": {
+      "schema": { "$ref": "#/entities/LostItem" },
+      "description": "Collection of items reported lost on campus."
+    }
+  }
+}

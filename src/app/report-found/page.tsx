@@ -1,6 +1,7 @@
+
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -9,12 +10,49 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { ArrowLeft, PlusCircle, Info, Calendar, Camera, Phone, Send, MapPin } from "lucide-react";
+import { ArrowLeft, PlusCircle, Info, Calendar, Camera, Phone, Send, MapPin, Loader2 } from "lucide-react";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { useFirestore } from "@/firebase";
+import { useRouter } from "next/navigation";
+import { toast } from "@/hooks/use-toast";
 
 export default function ReportFoundPage() {
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const db = useFirestore();
+  const router = useRouter();
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    alert("Found item report submitted! Thank you for helping the community.");
+    if (!db) return;
+
+    setIsSubmitting(true);
+    const formData = new FormData(e.currentTarget);
+    
+    try {
+      await addDoc(collection(db, "found_items"), {
+        itemName: formData.get("itemName"),
+        description: formData.get("description"),
+        location: formData.get("location"),
+        dateFound: formData.get("dateFound"),
+        contact: formData.get("contact"),
+        createdAt: serverTimestamp(),
+      });
+
+      toast({
+        title: "Success!",
+        description: "Your found item report has been submitted.",
+      });
+      router.push("/recent");
+    } catch (error) {
+      console.error("Error submitting report:", error);
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Failed to submit report. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -49,6 +87,7 @@ export default function ReportFoundPage() {
                   </Label>
                   <Input 
                     id="itemName" 
+                    name="itemName"
                     placeholder="e.g. Black Umbrella, Keys with a red lanyard" 
                     className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
                     required
@@ -63,6 +102,7 @@ export default function ReportFoundPage() {
                   </Label>
                   <Textarea 
                     id="description" 
+                    name="description"
                     placeholder="Details: Brand, Colour, Special Marks (e.g. 'Samsung earbuds, white case, slightly yellowed')" 
                     className="min-h-[120px] bg-white/5 border-white/10 focus:ring-primary rounded-xl resize-none"
                     required
@@ -77,6 +117,7 @@ export default function ReportFoundPage() {
                   </Label>
                   <Input 
                     id="location" 
+                    name="location"
                     placeholder="e.g. Library Level 3, Near the Coffee Shop" 
                     className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
                     required
@@ -91,23 +132,10 @@ export default function ReportFoundPage() {
                   </Label>
                   <Input 
                     id="dateFound" 
+                    name="dateFound"
                     type="date"
                     className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl text-white"
                     required
-                  />
-                </div>
-
-                {/* Image Upload */}
-                <div className="space-y-3">
-                  <Label htmlFor="image" className="text-base font-semibold text-white flex items-center">
-                    <Camera className="mr-2 h-4 w-4 text-teal-400" />
-                    Upload Image (Optional)
-                  </Label>
-                  <Input 
-                    id="image" 
-                    type="file"
-                    accept="image/*"
-                    className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-teal-500/20 file:text-teal-400 hover:file:bg-teal-500/30 transition-all"
                   />
                 </div>
 
@@ -119,6 +147,7 @@ export default function ReportFoundPage() {
                   </Label>
                   <Input 
                     id="contact" 
+                    name="contact"
                     placeholder="Your Email or Phone (to coordinate return)" 
                     className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
                     required
@@ -130,10 +159,15 @@ export default function ReportFoundPage() {
                   <Button 
                     type="submit"
                     size="lg" 
+                    disabled={isSubmitting}
                     className="h-16 w-full text-xl font-bold rounded-2xl shadow-[0_8px_0_rgb(80,180,170)] hover:shadow-[0_10px_0_rgb(80,180,170)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-teal-300 to-teal-400 text-white border-b-4 border-teal-500"
                   >
-                    <Send className="mr-2 h-6 w-6" />
-                    Submit Found Item
+                    {isSubmitting ? (
+                      <Loader2 className="mr-2 h-6 w-6 animate-spin" />
+                    ) : (
+                      <Send className="mr-2 h-6 w-6" />
+                    )}
+                    {isSubmitting ? "Submitting..." : "Submit Found Item"}
                   </Button>
                 </div>
               </form>
