@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import Link from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowLeft, Tag, Info, Calendar, Phone, Send, Loader2, Layers } from "lucide-react";
+import { ArrowLeft, Tag, Info, Calendar, Phone, Send, Loader2, Layers, MapPin } from "lucide-react";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { useFirestore } from "@/firebase";
 import { useRouter } from "next/navigation";
@@ -34,6 +34,7 @@ export default function ReportLostPage() {
     const itemData = {
       itemName: formData.get("itemName"),
       description: formData.get("description"),
+      location: formData.get("location"),
       category: category,
       dateLost: formData.get("dateLost"),
       contact: formData.get("contact"),
@@ -45,10 +46,10 @@ export default function ReportLostPage() {
     addDoc(collectionRef, itemData)
       .then(() => {
         toast({
-          title: "Success!",
-          description: "Your lost item report has been submitted.",
+          title: "Report Submitted!",
+          description: "Your entry has been added to the campus history.",
         });
-        router.push("/");
+        router.push("/recent?tab=lost");
       })
       .catch(async (serverError) => {
         const permissionError = new FirestorePermissionError({
@@ -70,18 +71,18 @@ export default function ReportLostPage() {
       
       <main className="flex-1 pt-32 pb-20 relative">
         <div className="container mx-auto px-4 max-w-2xl relative z-10">
-          <Link href="/" className="inline-flex items-center text-muted-foreground hover:text-white mb-8 transition-colors group">
+          <button onClick={() => router.push("/")} className="inline-flex items-center text-muted-foreground hover:text-white mb-8 transition-colors group">
             <ArrowLeft className="mr-2 h-4 w-4 group-hover:-translate-x-1 transition-transform" />
             Back to Home
-          </Link>
+          </button>
 
           <Card className="bg-white/5 backdrop-blur-xl border-white/10 shadow-2xl rounded-[2.5rem] overflow-hidden">
             <CardHeader className="p-8 md:p-12 text-center border-b border-white/5">
               <div className="mx-auto w-16 h-16 bg-rose-500/20 text-rose-400 rounded-2xl flex items-center justify-center mb-6">
                 <Tag className="h-8 w-8" />
               </div>
-              <CardTitle className="text-3xl md:text-4xl font-bold text-white mb-2">Report Lost Item</CardTitle>
-              <CardDescription className="text-muted-foreground text-lg">
+              <CardTitle className="text-3xl md:text-4xl font-bold text-white mb-2 font-brand">Report Lost Item</CardTitle>
+              <CardDescription className="text-muted-foreground text-lg font-brand">
                 Provide details about your lost item to help the community find it.
               </CardDescription>
             </CardHeader>
@@ -89,9 +90,8 @@ export default function ReportLostPage() {
             <CardContent className="p-8 md:p-12">
               <form onSubmit={handleSubmit} className="space-y-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Item Name */}
                   <div className="space-y-3">
-                    <Label htmlFor="itemName" className="text-base font-semibold text-white flex items-center">
+                    <Label htmlFor="itemName" className="text-base font-semibold text-white flex items-center font-brand">
                       <Tag className="mr-2 h-4 w-4 text-rose-400" />
                       Item Name
                     </Label>
@@ -99,22 +99,21 @@ export default function ReportLostPage() {
                       id="itemName" 
                       name="itemName"
                       placeholder="e.g. Blue Hydro Flask" 
-                      className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
+                      className="h-12 bg-white/5 border-white/10 focus:ring-rose-500 rounded-xl"
                       required
                     />
                   </div>
 
-                  {/* Category */}
                   <div className="space-y-3">
-                    <Label className="text-base font-semibold text-white flex items-center">
+                    <Label className="text-base font-semibold text-white flex items-center font-brand">
                       <Layers className="mr-2 h-4 w-4 text-rose-400" />
                       Category
                     </Label>
                     <Select value={category} onValueChange={setCategory}>
-                      <SelectTrigger className="h-12 bg-white/5 border-white/10 rounded-xl text-white">
+                      <SelectTrigger className="h-12 bg-white/5 border-white/10 rounded-xl text-white font-brand">
                         <SelectValue placeholder="Select category" />
                       </SelectTrigger>
-                      <SelectContent className="bg-zinc-900 border-white/10 text-white">
+                      <SelectContent className="bg-zinc-900 border-white/10 text-white font-brand">
                         <SelectItem value="Electronics">Electronics</SelectItem>
                         <SelectItem value="Keys">Keys</SelectItem>
                         <SelectItem value="Accessories">Accessories</SelectItem>
@@ -125,9 +124,8 @@ export default function ReportLostPage() {
                   </div>
                 </div>
 
-                {/* Description */}
                 <div className="space-y-3">
-                  <Label htmlFor="description" className="text-base font-semibold text-white flex items-center">
+                  <Label htmlFor="description" className="text-base font-semibold text-white flex items-center font-brand">
                     <Info className="mr-2 h-4 w-4 text-rose-400" />
                     Item Description
                   </Label>
@@ -135,15 +133,28 @@ export default function ReportLostPage() {
                     id="description" 
                     name="description"
                     placeholder="Provide details: Brand, Colour, Special Marks" 
-                    className="min-h-[120px] bg-white/5 border-white/10 focus:ring-primary rounded-xl resize-none"
+                    className="min-h-[120px] bg-white/5 border-white/10 focus:ring-rose-500 rounded-xl resize-none font-brand"
+                    required
+                  />
+                </div>
+
+                <div className="space-y-3">
+                  <Label htmlFor="location" className="text-base font-semibold text-white flex items-center font-brand">
+                    <MapPin className="mr-2 h-4 w-4 text-rose-400" />
+                    Last Seen Location
+                  </Label>
+                  <Input 
+                    id="location" 
+                    name="location"
+                    placeholder="e.g. Cafeteria or Main Hall" 
+                    className="h-12 bg-white/5 border-white/10 focus:ring-rose-500 rounded-xl"
                     required
                   />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Date Lost */}
                   <div className="space-y-3">
-                    <Label htmlFor="dateLost" className="text-base font-semibold text-white flex items-center">
+                    <Label htmlFor="dateLost" className="text-base font-semibold text-white flex items-center font-brand">
                       <Calendar className="mr-2 h-4 w-4 text-rose-400" />
                       Date Lost
                     </Label>
@@ -151,14 +162,13 @@ export default function ReportLostPage() {
                       id="dateLost" 
                       name="dateLost"
                       type="date"
-                      className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl text-white"
+                      className="h-12 bg-white/5 border-white/10 focus:ring-rose-500 rounded-xl text-white font-brand"
                       required
                     />
                   </div>
 
-                  {/* Contact Info */}
                   <div className="space-y-3">
-                    <Label htmlFor="contact" className="text-base font-semibold text-white flex items-center">
+                    <Label htmlFor="contact" className="text-base font-semibold text-white flex items-center font-brand">
                       <Phone className="mr-2 h-4 w-4 text-rose-400" />
                       Contact Information
                     </Label>
@@ -166,19 +176,18 @@ export default function ReportLostPage() {
                       id="contact" 
                       name="contact"
                       placeholder="Email or Phone Number" 
-                      className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
+                      className="h-12 bg-white/5 border-white/10 focus:ring-rose-500 rounded-xl font-brand"
                       required
                     />
                   </div>
                 </div>
 
-                {/* Submit Button */}
                 <div className="pt-6">
                   <Button 
                     type="submit"
                     size="lg" 
                     disabled={isSubmitting}
-                    className="h-16 w-full text-xl font-bold rounded-2xl shadow-[0_8px_0_rgb(220,130,150)] hover:shadow-[0_10px_0_rgb(220,130,150)] active:shadow-none active:translate-y-2 transition-all duration-75 group bg-gradient-to-b from-rose-300 to-rose-400 border-b-4 border-rose-500 text-white"
+                    className="h-16 w-full text-xl font-bold rounded-2xl shadow-[0_8px_0_rgb(220,130,150)] hover:shadow-[0_10px_0_rgb(220,130,150)] active:shadow-none active:translate-y-2 transition-all duration-75 group bg-gradient-to-b from-rose-300 to-rose-400 border-b-4 border-rose-500 text-white font-brand"
                   >
                     {isSubmitting ? (
                       <Loader2 className="mr-2 h-6 w-6 animate-spin" />

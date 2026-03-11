@@ -46,10 +46,10 @@ export default function ReportFoundPage() {
     addDoc(collectionRef, itemData)
       .then(() => {
         toast({
-          title: "Success!",
-          description: "Your found item report has been submitted.",
+          title: "Report Submitted!",
+          description: "Your entry has been added to the campus history.",
         });
-        router.push("/recent");
+        router.push("/recent?tab=found");
       })
       .catch(async (serverError) => {
         const permissionError = new FirestorePermissionError({
@@ -82,7 +82,7 @@ export default function ReportFoundPage() {
                 <PlusCircle className="h-8 w-8" />
               </div>
               <CardTitle className="text-3xl md:text-4xl font-bold text-white mb-2">Report Found Item</CardTitle>
-              <CardDescription className="text-muted-foreground text-lg">
+              <CardDescription className="text-muted-foreground text-lg font-brand">
                 Found something? Help it find its way home.
               </CardDescription>
             </CardHeader>
@@ -90,9 +90,8 @@ export default function ReportFoundPage() {
             <CardContent className="p-8 md:p-12">
               <form onSubmit={handleSubmit} className="space-y-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Item Name */}
                   <div className="space-y-3">
-                    <Label htmlFor="itemName" className="text-base font-semibold text-white flex items-center">
+                    <Label htmlFor="itemName" className="text-base font-semibold text-white flex items-center font-brand">
                       <PlusCircle className="mr-2 h-4 w-4 text-teal-400" />
                       Item Name
                     </Label>
@@ -100,14 +99,13 @@ export default function ReportFoundPage() {
                       id="itemName" 
                       name="itemName"
                       placeholder="e.g. Black Umbrella" 
-                      className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
+                      className="h-12 bg-white/5 border-white/10 focus:ring-teal-500 rounded-xl"
                       required
                     />
                   </div>
 
-                  {/* Category */}
                   <div className="space-y-3">
-                    <Label className="text-base font-semibold text-white flex items-center">
+                    <Label className="text-base font-semibold text-white flex items-center font-brand">
                       <Layers className="mr-2 h-4 w-4 text-teal-400" />
                       Category
                     </Label>
@@ -126,9 +124,8 @@ export default function ReportFoundPage() {
                   </div>
                 </div>
 
-                {/* Description */}
                 <div className="space-y-3">
-                  <Label htmlFor="description" className="text-base font-semibold text-white flex items-center">
+                  <Label htmlFor="description" className="text-base font-semibold text-white flex items-center font-brand">
                     <Info className="mr-2 h-4 w-4 text-teal-400" />
                     Item Description
                   </Label>
@@ -136,14 +133,13 @@ export default function ReportFoundPage() {
                     id="description" 
                     name="description"
                     placeholder="Details: Brand, Colour, Special Marks" 
-                    className="min-h-[120px] bg-white/5 border-white/10 focus:ring-primary rounded-xl resize-none"
+                    className="min-h-[120px] bg-white/5 border-white/10 focus:ring-teal-500 rounded-xl resize-none"
                     required
                   />
                 </div>
 
-                {/* Location Found */}
                 <div className="space-y-3">
-                  <Label htmlFor="location" className="text-base font-semibold text-white flex items-center">
+                  <Label htmlFor="location" className="text-base font-semibold text-white flex items-center font-brand">
                     <MapPin className="mr-2 h-4 w-4 text-teal-400" />
                     Where was it found?
                   </Label>
@@ -151,15 +147,14 @@ export default function ReportFoundPage() {
                     id="location" 
                     name="location"
                     placeholder="e.g. Library Level 3" 
-                    className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
+                    className="h-12 bg-white/5 border-white/10 focus:ring-teal-500 rounded-xl"
                     required
                   />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Date Found */}
                   <div className="space-y-3">
-                    <Label htmlFor="dateFound" className="text-base font-semibold text-white flex items-center">
+                    <Label htmlFor="dateFound" className="text-base font-semibold text-white flex items-center font-brand">
                       <Calendar className="mr-2 h-4 w-4 text-teal-400" />
                       Date Found
                     </Label>
@@ -167,14 +162,13 @@ export default function ReportFoundPage() {
                       id="dateFound" 
                       name="dateFound"
                       type="date"
-                      className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl text-white"
+                      className="h-12 bg-white/5 border-white/10 focus:ring-teal-500 rounded-xl text-white"
                       required
                     />
                   </div>
 
-                  {/* Contact Info */}
                   <div className="space-y-3">
-                    <Label htmlFor="contact" className="text-base font-semibold text-white flex items-center">
+                    <Label htmlFor="contact" className="text-base font-semibold text-white flex items-center font-brand">
                       <Phone className="mr-2 h-4 w-4 text-teal-400" />
                       Your Contact Info
                     </Label>
@@ -182,13 +176,12 @@ export default function ReportFoundPage() {
                       id="contact" 
                       name="contact"
                       placeholder="Email or Phone" 
-                      className="h-12 bg-white/5 border-white/10 focus:ring-primary rounded-xl"
+                      className="h-12 bg-white/5 border-white/10 focus:ring-teal-500 rounded-xl"
                       required
                     />
                   </div>
                 </div>
 
-                {/* Submit Button */}
                 <div className="pt-6">
                   <Button 
                     type="submit"
