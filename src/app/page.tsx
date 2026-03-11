@@ -14,7 +14,7 @@ export default function Home() {
         {/* Hero Section */}
         <section className="relative pt-32 pb-24 md:pt-48 md:pb-36 overflow-hidden">
           <div className="container mx-auto px-4 relative z-10 text-center">
-            <div className="flex flex-col items-center mb-8">
+            <div className="flex flex-col items-center mb-12">
               <div className="relative mb-8 animate-float">
                 <div className="absolute inset-0 bg-primary blur-3xl opacity-30 rounded-full" />
                 <div className="relative bg-white/10 backdrop-blur-xl border border-white/20 text-white p-6 rounded-[2.5rem] shadow-2xl">
@@ -28,23 +28,36 @@ export default function Home() {
               <h1 className="text-6xl md:text-8xl font-black tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
                 CampusFinder
               </h1>
-              <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto mb-12 font-medium">
-                The smart way to reunite lost items with their owners. <span className="text-white">From lost to found in one place.</span>
+              <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto mb-12 font-medium leading-relaxed">
+                The smart way to reunite lost items with their owners. <br className="hidden md:block" />
+                <span className="text-white font-semibold">From lost to found in one place.</span>
               </p>
             </div>
             
-            <div className="flex flex-col justify-center items-center gap-4 max-w-sm mx-auto">
-              <Button size="lg" className="h-16 w-full text-lg font-bold rounded-2xl shadow-xl shadow-primary/20 hover:scale-105 transition-all group">
+            <div className="flex flex-col justify-center items-center gap-5 max-w-md mx-auto">
+              <Button 
+                size="lg" 
+                className="h-16 w-full text-lg font-bold rounded-2xl shadow-2xl shadow-primary/30 hover:scale-[1.02] active:scale-95 transition-all group bg-gradient-to-r from-primary to-primary/80 border-none"
+              >
                 <Search className="mr-2 h-6 w-6" />
                 Report Lost Item
                 <ArrowRight className="ml-2 h-5 w-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
               </Button>
-              <Button size="lg" variant="secondary" className="h-16 w-full text-lg font-bold rounded-2xl hover:scale-105 transition-all">
+              
+              <Button 
+                size="lg" 
+                className="h-16 w-full text-lg font-bold rounded-2xl shadow-xl shadow-secondary/20 hover:scale-[1.02] active:scale-95 transition-all bg-gradient-to-r from-secondary to-secondary/80 text-secondary-foreground border-none"
+              >
                 <Plus className="mr-2 h-6 w-6" />
                 Report Found Item
               </Button>
-              <Button size="lg" variant="ghost" className="h-16 w-full text-lg font-bold rounded-2xl hover:bg-white/5 transition-all">
-                <Clock className="mr-2 h-6 w-6" />
+              
+              <Button 
+                size="lg" 
+                variant="ghost" 
+                className="h-16 w-full text-lg font-bold rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md hover:bg-white/10 hover:scale-[1.02] active:scale-95 transition-all text-white"
+              >
+                <Clock className="mr-2 h-6 w-6 text-accent" />
                 Recent Found Items
               </Button>
             </div>
@@ -54,6 +67,7 @@ export default function Home() {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl -z-10 pointer-events-none opacity-20">
             <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary rounded-full blur-[120px] animate-pulse" />
             <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary rounded-full blur-[120px] animate-pulse delay-700" />
+            <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-accent rounded-full blur-[100px] animate-pulse delay-1000" />
           </div>
         </section>
 
@@ -62,25 +76,25 @@ export default function Home() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-20">
               <h2 className="text-4xl md:text-5xl font-bold mb-6">Seamless Recovery</h2>
-              <p className="text-muted-foreground max-w-xl mx-auto text-lg">We've built a trust-centric platform designed for the unique needs of our campus community.</p>
+              <p className="text-muted-foreground max-w-xl mx-auto text-lg leading-relaxed">We've built a trust-centric platform designed for the unique needs of our campus community.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="group p-8 rounded-[2rem] bg-white/5 border border-white/10 hover:bg-white/10 transition-all">
-                <div className="h-14 w-14 rounded-2xl bg-primary/20 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <div className="group p-8 rounded-[2rem] bg-white/5 border border-white/10 hover:bg-white/10 transition-all hover:-translate-y-2">
+                <div className="h-14 w-14 rounded-2xl bg-primary/20 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg shadow-primary/10">
                   <Search className="h-7 w-7" />
                 </div>
                 <h3 className="text-2xl font-bold mb-4">Smart Search</h3>
                 <p className="text-muted-foreground leading-relaxed">AI-powered item matching that helps identify belongings through tags, descriptions, and visual traits.</p>
               </div>
-              <div className="group p-8 rounded-[2rem] bg-white/5 border border-white/10 hover:bg-white/10 transition-all">
-                <div className="h-14 w-14 rounded-2xl bg-secondary/20 text-secondary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <div className="group p-8 rounded-[2rem] bg-white/5 border border-white/10 hover:bg-white/10 transition-all hover:-translate-y-2">
+                <div className="h-14 w-14 rounded-2xl bg-secondary/20 text-secondary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg shadow-secondary/10">
                   <MapPin className="h-7 w-7" />
                 </div>
                 <h3 className="text-2xl font-bold mb-4">Live Mapping</h3>
                 <p className="text-muted-foreground leading-relaxed">Pin precise discovery locations on our interactive campus map to help others retracing their steps.</p>
               </div>
-              <div className="group p-8 rounded-[2rem] bg-white/5 border border-white/10 hover:bg-white/10 transition-all">
-                <div className="h-14 w-14 rounded-2xl bg-accent/20 text-accent flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <div className="group p-8 rounded-[2rem] bg-white/5 border border-white/10 hover:bg-white/10 transition-all hover:-translate-y-2">
+                <div className="h-14 w-14 rounded-2xl bg-accent/20 text-accent flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg shadow-accent/10">
                   <Shield className="h-7 w-7" />
                 </div>
                 <h3 className="text-2xl font-bold mb-4">Secure Handover</h3>
