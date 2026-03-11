@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/navigation";
+import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
@@ -44,12 +44,12 @@ export default function ReportLostPage() {
     const collectionRef = collection(db, "lost_items");
 
     addDoc(collectionRef, itemData)
-      .then(() => {
+      .then((docRef) => {
         toast({
           title: "Report Submitted!",
           description: "Your entry has been added to the campus history.",
         });
-        router.push("/recent?tab=lost");
+        router.push(`/report-success?id=${docRef.id}&type=lost`);
       })
       .catch(async (serverError) => {
         const permissionError = new FirestorePermissionError({
@@ -69,19 +69,19 @@ export default function ReportLostPage() {
     <div className="min-h-screen flex flex-col">
       <Navbar />
       
-      <main className="flex-1 pt-32 pb-20 relative">
+      <main className="flex-1 pt-32 pb-20 relative text-white">
         <div className="container mx-auto px-4 max-w-2xl relative z-10">
-          <button onClick={() => router.push("/")} className="inline-flex items-center text-muted-foreground hover:text-white mb-8 transition-colors group">
+          <Link href="/" className="inline-flex items-center text-muted-foreground hover:text-white mb-8 transition-colors group">
             <ArrowLeft className="mr-2 h-4 w-4 group-hover:-translate-x-1 transition-transform" />
             Back to Home
-          </button>
+          </Link>
 
           <Card className="bg-white/5 backdrop-blur-xl border-white/10 shadow-2xl rounded-[2.5rem] overflow-hidden">
             <CardHeader className="p-8 md:p-12 text-center border-b border-white/5">
               <div className="mx-auto w-16 h-16 bg-rose-500/20 text-rose-400 rounded-2xl flex items-center justify-center mb-6">
                 <Tag className="h-8 w-8" />
               </div>
-              <CardTitle className="text-3xl md:text-4xl font-bold text-white mb-2 font-brand">Report Lost Item</CardTitle>
+              <CardTitle className="text-3xl md:text-4xl font-bold mb-2 font-brand">Report Lost Item</CardTitle>
               <CardDescription className="text-muted-foreground text-lg font-brand">
                 Provide details about your lost item to help the community find it.
               </CardDescription>

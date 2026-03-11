@@ -44,12 +44,12 @@ export default function ReportFoundPage() {
     const collectionRef = collection(db, "found_items");
 
     addDoc(collectionRef, itemData)
-      .then(() => {
+      .then((docRef) => {
         toast({
           title: "Report Submitted!",
           description: "Your entry has been added to the campus history.",
         });
-        router.push("/recent?tab=found");
+        router.push(`/report-success?id=${docRef.id}&type=found`);
       })
       .catch(async (serverError) => {
         const permissionError = new FirestorePermissionError({
@@ -69,7 +69,7 @@ export default function ReportFoundPage() {
     <div className="min-h-screen flex flex-col">
       <Navbar />
       
-      <main className="flex-1 pt-32 pb-20 relative">
+      <main className="flex-1 pt-32 pb-20 relative text-white">
         <div className="container mx-auto px-4 max-w-2xl relative z-10">
           <Link href="/" className="inline-flex items-center text-muted-foreground hover:text-white mb-8 transition-colors group">
             <ArrowLeft className="mr-2 h-4 w-4 group-hover:-translate-x-1 transition-transform" />
@@ -81,7 +81,7 @@ export default function ReportFoundPage() {
               <div className="mx-auto w-16 h-16 bg-teal-500/20 text-teal-400 rounded-2xl flex items-center justify-center mb-6">
                 <PlusCircle className="h-8 w-8" />
               </div>
-              <CardTitle className="text-3xl md:text-4xl font-bold text-white mb-2">Report Found Item</CardTitle>
+              <CardTitle className="text-3xl md:text-4xl font-bold mb-2 font-brand">Report Found Item</CardTitle>
               <CardDescription className="text-muted-foreground text-lg font-brand">
                 Found something? Help it find its way home.
               </CardDescription>

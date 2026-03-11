@@ -24,13 +24,14 @@
       "properties": {
         "itemName": { "type": "string" },
         "description": { "type": "string" },
+        "location": { "type": "string" },
         "category": { "type": "string", "enum": ["Electronics", "Keys", "Accessories", "Books", "Other"] },
         "dateLost": { "type": "string", "format": "date" },
         "contact": { "type": "string" },
         "imageUrl": { "type": "string" },
         "createdAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["itemName", "description", "category", "dateLost", "contact"]
+      "required": ["itemName", "description", "location", "category", "dateLost", "contact"]
     }
   },
   "auth": {
