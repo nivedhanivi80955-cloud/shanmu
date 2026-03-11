@@ -3,7 +3,7 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { HelpWidget } from "@/components/help-widget";
 import { Button } from "@/components/ui/button";
-import { Search, Plus, Clock, MapPin, Shield, PackageSearch, Sparkles, ArrowRight } from "lucide-react";
+import { Search, Plus, Clock, MapPin, Shield, PackageSearch, ArrowRight } from "lucide-react";
 
 export default function Home() {
   return (
@@ -20,10 +20,6 @@ export default function Home() {
                 <div className="relative bg-white/10 backdrop-blur-xl border border-white/20 text-white p-6 rounded-[2.5rem] shadow-2xl">
                   <PackageSearch className="h-16 w-16 md:h-20 md:w-20" />
                 </div>
-              </div>
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-semibold mb-6">
-                <Sparkles className="h-4 w-4" />
-                <span>Next Generation Lost & Found</span>
               </div>
               <h1 className="text-6xl md:text-8xl font-black tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
                 CampusFinder
