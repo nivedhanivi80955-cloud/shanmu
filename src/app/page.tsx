@@ -33,7 +33,7 @@ export default function Home() {
             <div className="flex flex-col justify-center items-center gap-6 max-w-md mx-auto w-full px-4">
               <Button 
                 size="lg" 
-                className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(159,18,57)] hover:shadow-[0_10px_0_rgb(159,18,57)] active:shadow-none active:translate-y-2 transition-all duration-75 group bg-gradient-to-b from-rose-500 to-rose-700 border-b-4 border-rose-900 text-white relative overflow-hidden"
+                className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(225,150,170)] hover:shadow-[0_10px_0_rgb(225,150,170)] active:shadow-none active:translate-y-2 transition-all duration-75 group bg-gradient-to-b from-rose-300 to-rose-400 border-b-4 border-rose-500 text-rose-950 relative overflow-hidden"
               >
                 <Search className="mr-2 h-6 w-6" />
                 Report Lost Item
@@ -42,7 +42,7 @@ export default function Home() {
               
               <Button 
                 size="lg" 
-                className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(13,148,136)] hover:shadow-[0_10px_0_rgb(13,148,136)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-teal-500 to-teal-700 text-white border-b-4 border-teal-900"
+                className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(150,210,200)] hover:shadow-[0_10px_0_rgb(150,210,200)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-teal-200 to-teal-300 text-teal-950 border-b-4 border-teal-400"
               >
                 <Plus className="mr-2 h-6 w-6" />
                 Report Found Item
@@ -50,7 +50,7 @@ export default function Home() {
               
               <Button 
                 size="lg" 
-                className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(67,56,202)] hover:shadow-[0_10px_0_rgb(67,56,202)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-indigo-500 to-indigo-700 text-white border-b-4 border-indigo-900"
+                className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(180,180,240)] hover:shadow-[0_10px_0_rgb(180,180,240)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-indigo-200 to-indigo-300 text-indigo-950 border-b-4 border-indigo-400"
               >
                 <Clock className="mr-2 h-6 w-6" />
                 Recent Found Items
