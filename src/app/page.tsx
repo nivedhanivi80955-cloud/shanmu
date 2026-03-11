@@ -42,7 +42,7 @@ export default function Home() {
               
               <Button 
                 size="lg" 
-                className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(21,94,117)] hover:shadow-[0_10px_0_rgb(21,94,117)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-cyan-500 to-cyan-700 text-white border-b-4 border-cyan-900"
+                className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(13,148,136)] hover:shadow-[0_10px_0_rgb(13,148,136)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-teal-500 to-teal-700 text-white border-b-4 border-teal-900"
               >
                 <Plus className="mr-2 h-6 w-6" />
                 Report Found Item
@@ -50,7 +50,7 @@ export default function Home() {
               
               <Button 
                 size="lg" 
-                className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(76,29,149)] hover:shadow-[0_10px_0_rgb(76,29,149)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-violet-500 to-violet-700 text-white border-b-4 border-violet-900"
+                className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(67,56,202)] hover:shadow-[0_10px_0_rgb(67,56,202)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-indigo-500 to-indigo-700 text-white border-b-4 border-indigo-900"
               >
                 <Clock className="mr-2 h-6 w-6" />
                 Recent Found Items
