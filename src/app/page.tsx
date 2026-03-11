@@ -2,7 +2,7 @@ import React from "react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
-import { Search, Plus, Clock, MapPin, Heart, Shield } from "lucide-react";
+import { Search, Plus, Clock, MapPin, Shield } from "lucide-react";
 
 export default function Home() {
   return (
@@ -19,16 +19,16 @@ export default function Home() {
             <p className="text-xl md:text-2xl opacity-90 max-w-2xl mx-auto mb-12 font-medium">
               From lost to found in one place
             </p>
-            <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
-              <Button size="lg" variant="secondary" className="font-bold px-10 py-7 text-lg rounded-full w-full sm:w-auto shadow-lg hover:shadow-xl transition-all">
+            <div className="flex flex-col justify-center items-center gap-4 max-w-xs mx-auto">
+              <Button size="lg" variant="secondary" className="font-bold px-10 py-7 text-lg rounded-full w-full shadow-lg hover:shadow-xl transition-all">
                 <Search className="mr-2 h-6 w-6" />
                 Report Lost Item
               </Button>
-              <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 font-bold px-10 py-7 text-lg rounded-full w-full sm:w-auto transition-all">
+              <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 font-bold px-10 py-7 text-lg rounded-full w-full transition-all">
                 <Plus className="mr-2 h-6 w-6" />
                 Report Found Item
               </Button>
-              <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 font-bold px-10 py-7 text-lg rounded-full w-full sm:w-auto transition-all">
+              <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 font-bold px-10 py-7 text-lg rounded-full w-full transition-all">
                 <Clock className="mr-2 h-6 w-6" />
                 Recent Found Items
               </Button>
