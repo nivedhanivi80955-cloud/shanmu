@@ -3,82 +3,93 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { HelpWidget } from "@/components/help-widget";
 import { Button } from "@/components/ui/button";
-import { Search, Plus, Clock, MapPin, Shield, PackageSearch } from "lucide-react";
+import { Search, Plus, Clock, MapPin, Shield, PackageSearch, Sparkles, ArrowRight } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-screen flex flex-col selection:bg-primary/30">
       <Navbar />
       
       <main className="flex-1 relative">
         {/* Hero Section */}
-        <section className="relative py-24 md:py-36 overflow-hidden bg-primary text-primary-foreground">
+        <section className="relative pt-32 pb-24 md:pt-48 md:pb-36 overflow-hidden">
           <div className="container mx-auto px-4 relative z-10 text-center">
-            <div className="flex flex-col items-center mb-6">
-              <div className="bg-white text-primary p-4 rounded-3xl mb-6 shadow-2xl animate-pulse">
-                <PackageSearch className="h-12 w-12 md:h-16 md:w-16" />
+            <div className="flex flex-col items-center mb-8">
+              <div className="relative mb-8 animate-float">
+                <div className="absolute inset-0 bg-primary blur-3xl opacity-30 rounded-full" />
+                <div className="relative bg-white/10 backdrop-blur-xl border border-white/20 text-white p-6 rounded-[2.5rem] shadow-2xl">
+                  <PackageSearch className="h-16 w-16 md:h-20 md:w-20" />
+                </div>
               </div>
-              <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-semibold mb-6">
+                <Sparkles className="h-4 w-4" />
+                <span>Next Generation Lost & Found</span>
+              </div>
+              <h1 className="text-6xl md:text-8xl font-black tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
                 CampusFinder
               </h1>
+              <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto mb-12 font-medium">
+                The smart way to reunite lost items with their owners. <span className="text-white">From lost to found in one place.</span>
+              </p>
             </div>
-            <p className="text-xl md:text-2xl opacity-90 max-w-2xl mx-auto mb-12 font-medium">
-              From lost to found in one place
-            </p>
-            <div className="flex flex-col justify-center items-center gap-4 max-w-xs mx-auto">
-              <Button size="lg" variant="secondary" className="font-bold px-10 py-7 text-lg rounded-full w-full shadow-lg hover:shadow-xl transition-all">
+            
+            <div className="flex flex-col justify-center items-center gap-4 max-w-sm mx-auto">
+              <Button size="lg" className="h-16 w-full text-lg font-bold rounded-2xl shadow-xl shadow-primary/20 hover:scale-105 transition-all group">
                 <Search className="mr-2 h-6 w-6" />
                 Report Lost Item
+                <ArrowRight className="ml-2 h-5 w-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
               </Button>
-              <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 font-bold px-10 py-7 text-lg rounded-full w-full transition-all">
+              <Button size="lg" variant="secondary" className="h-16 w-full text-lg font-bold rounded-2xl hover:scale-105 transition-all">
                 <Plus className="mr-2 h-6 w-6" />
                 Report Found Item
               </Button>
-              <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 font-bold px-10 py-7 text-lg rounded-full w-full transition-all">
+              <Button size="lg" variant="ghost" className="h-16 w-full text-lg font-bold rounded-2xl hover:bg-white/5 transition-all">
                 <Clock className="mr-2 h-6 w-6" />
                 Recent Found Items
               </Button>
             </div>
           </div>
           
-          {/* Decorative background element */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-secondary/20 rounded-full blur-3xl opacity-50 pointer-events-none" />
+          {/* Background Blobs */}
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl -z-10 pointer-events-none opacity-20">
+            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary rounded-full blur-[120px] animate-pulse" />
+            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary rounded-full blur-[120px] animate-pulse delay-700" />
+          </div>
         </section>
 
-        {/* Features/Trust Section */}
-        <section className="py-24 bg-card">
+        {/* How it works */}
+        <section className="py-32 relative">
           <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">How it works</h2>
-              <p className="text-muted-foreground max-w-xl mx-auto">Connecting the campus community to reunite lost belongings with their owners.</p>
+            <div className="text-center mb-20">
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">Seamless Recovery</h2>
+              <p className="text-muted-foreground max-w-xl mx-auto text-lg">We've built a trust-centric platform designed for the unique needs of our campus community.</p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-              <div className="space-y-4 flex flex-col items-center p-6 rounded-3xl border bg-background/50">
-                <div className="p-4 rounded-2xl bg-primary/10 text-primary">
-                  <Search className="h-10 w-10" />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="group p-8 rounded-[2rem] bg-white/5 border border-white/10 hover:bg-white/10 transition-all">
+                <div className="h-14 w-14 rounded-2xl bg-primary/20 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <Search className="h-7 w-7" />
                 </div>
-                <h3 className="text-xl font-bold">Search Database</h3>
-                <p className="text-muted-foreground">Browse through recently reported items with photos and descriptions.</p>
+                <h3 className="text-2xl font-bold mb-4">Smart Search</h3>
+                <p className="text-muted-foreground leading-relaxed">AI-powered item matching that helps identify belongings through tags, descriptions, and visual traits.</p>
               </div>
-              <div className="space-y-4 flex flex-col items-center p-6 rounded-3xl border bg-background/50">
-                <div className="p-4 rounded-2xl bg-secondary/10 text-secondary">
-                  <MapPin className="h-10 w-10" />
+              <div className="group p-8 rounded-[2rem] bg-white/5 border border-white/10 hover:bg-white/10 transition-all">
+                <div className="h-14 w-14 rounded-2xl bg-secondary/20 text-secondary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <MapPin className="h-7 w-7" />
                 </div>
-                <h3 className="text-xl font-bold">Pin Locations</h3>
-                <p className="text-muted-foreground">Mark exactly where you found or lost an item using our interactive map.</p>
+                <h3 className="text-2xl font-bold mb-4">Live Mapping</h3>
+                <p className="text-muted-foreground leading-relaxed">Pin precise discovery locations on our interactive campus map to help others retracing their steps.</p>
               </div>
-              <div className="space-y-4 flex flex-col items-center p-6 rounded-3xl border bg-background/50">
-                <div className="p-4 rounded-2xl bg-accent/10 text-accent">
-                  <Shield className="h-10 w-10" />
+              <div className="group p-8 rounded-[2rem] bg-white/5 border border-white/10 hover:bg-white/10 transition-all">
+                <div className="h-14 w-14 rounded-2xl bg-accent/20 text-accent flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <Shield className="h-7 w-7" />
                 </div>
-                <h3 className="text-xl font-bold">Secure Claims</h3>
-                <p className="text-muted-foreground">Verified handover process to ensure items reach their rightful owners.</p>
+                <h3 className="text-2xl font-bold mb-4">Secure Handover</h3>
+                <p className="text-muted-foreground leading-relaxed">Multi-factor verification protocols to ensure every lost item returns to its rightful owner securely.</p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Floating Help Widget */}
         <HelpWidget />
       </main>
 

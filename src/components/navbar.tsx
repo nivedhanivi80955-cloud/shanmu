@@ -8,48 +8,52 @@ import { Input } from "@/components/ui/input";
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b shadow-sm">
-      <div className="container mx-auto flex h-16 items-center px-4 md:px-6">
+    <header className="fixed top-0 z-50 w-full bg-background/60 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/20">
+      <div className="container mx-auto flex h-20 items-center px-4 md:px-6">
         {/* Mobile Menu */}
-        <Button variant="ghost" size="icon" className="mr-2 md:hidden">
+        <Button variant="ghost" size="icon" className="mr-2 md:hidden rounded-xl">
           <Menu className="h-6 w-6" />
         </Button>
 
         {/* Logo */}
-        <Link href="/" className="flex items-center space-x-2 mr-8 group">
-          <div className="bg-primary text-primary-foreground p-1.5 rounded-xl shadow-sm group-hover:scale-110 transition-transform">
+        <Link href="/" className="flex items-center space-x-3 mr-8 group">
+          <div className="bg-primary text-primary-foreground p-2 rounded-2xl shadow-lg shadow-primary/20 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
             <PackageSearch className="h-6 w-6" />
           </div>
-          <div className="text-2xl font-black tracking-tighter text-primary">
+          <div className="text-2xl font-black tracking-tighter text-white">
             CampusFinder
           </div>
         </Link>
 
         {/* Search Bar */}
-        <div className="relative flex-1 max-w-md mx-auto hidden md:block">
+        <div className="relative flex-1 max-w-md mx-auto hidden md:block group">
+          <div className="absolute inset-0 bg-primary/20 blur opacity-0 group-focus-within:opacity-100 transition-opacity rounded-2xl" />
           <Input
             type="search"
-            placeholder="Search for lost items..."
-            className="w-full bg-muted border-none focus-visible:ring-primary pl-10 h-10 rounded-full"
+            placeholder="Search items..."
+            className="relative w-full bg-white/5 border-white/10 focus-visible:ring-primary h-12 rounded-2xl pl-12"
           />
-          <Search className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+          <Search className="absolute left-4 top-3.5 h-5 w-5 text-muted-foreground" />
         </div>
 
         {/* Actions */}
-        <nav className="flex items-center space-x-2 md:ml-8">
-          <Link href="/lost-items" className="hidden lg:block">
-            <Button variant="ghost" className="text-sm font-semibold">Lost</Button>
-          </Link>
-          <Link href="/found-items" className="hidden lg:block">
-            <Button variant="ghost" className="text-sm font-semibold">Found</Button>
-          </Link>
-          <Button variant="ghost" size="icon" className="relative rounded-full">
+        <nav className="flex items-center space-x-4 md:ml-8">
+          <div className="hidden lg:flex items-center space-x-1">
+            <Link href="/lost-items">
+              <Button variant="ghost" className="text-sm font-bold h-10 px-4 rounded-xl hover:bg-white/10">Lost</Button>
+            </Link>
+            <Link href="/found-items">
+              <Button variant="ghost" className="text-sm font-bold h-10 px-4 rounded-xl hover:bg-white/10">Found</Button>
+            </Link>
+          </div>
+          <Button variant="ghost" size="icon" className="relative rounded-xl h-11 w-11 hover:bg-white/10">
             <Bell className="h-5 w-5" />
-            <span className="absolute top-2 right-2 w-2 h-2 bg-destructive rounded-full border-2 border-white" />
+            <span className="absolute top-3 right-3 w-2.5 h-2.5 bg-accent rounded-full border-2 border-background animate-pulse" />
           </Button>
-          <div className="h-6 w-px bg-border mx-2 hidden sm:block" />
-          <Button variant="ghost" size="icon" className="rounded-full border shadow-sm">
-            <User className="h-5 w-5" />
+          <div className="h-8 w-px bg-white/10 mx-2 hidden sm:block" />
+          <Button variant="outline" className="h-11 rounded-xl border-white/10 bg-white/5 hover:bg-white/10 font-bold">
+            <User className="h-5 w-5 mr-2" />
+            Sign In
           </Button>
         </nav>
       </div>
