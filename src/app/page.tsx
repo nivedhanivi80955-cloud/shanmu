@@ -3,7 +3,7 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { HelpWidget } from "@/components/help-widget";
 import { Button } from "@/components/ui/button";
-import { Search, Plus, Clock, MapPin, Shield, Binoculars } from "lucide-react";
+import { Search, Plus, Clock, MapPin, Shield, PackageSearch } from "lucide-react";
 
 export default function Home() {
   return (
@@ -16,7 +16,7 @@ export default function Home() {
           <div className="container mx-auto px-4 relative z-10 text-center">
             <div className="flex flex-col items-center mb-6">
               <div className="bg-white text-primary p-4 rounded-3xl mb-6 shadow-2xl animate-pulse">
-                <Binoculars className="h-12 w-12 md:h-16 md:w-16" />
+                <PackageSearch className="h-12 w-12 md:h-16 md:w-16" />
               </div>
               <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight">
                 CampusFinder
