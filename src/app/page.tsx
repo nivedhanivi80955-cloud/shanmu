@@ -36,7 +36,7 @@ export default function Home() {
               <Link href="/report-lost" className="w-full">
                 <Button 
                   size="lg" 
-                  className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(225,150,170)] hover:shadow-[0_10px_0_rgb(225,150,170)] active:shadow-none active:translate-y-2 transition-all duration-75 group bg-gradient-to-b from-rose-300 to-rose-400 border-b-4 border-rose-500 text-rose-950 relative overflow-hidden"
+                  className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(225,150,170)] hover:shadow-[0_10px_0_rgb(225,150,170)] active:shadow-none active:translate-y-2 transition-all duration-75 group bg-gradient-to-b from-rose-200 to-rose-300 border-b-4 border-rose-400 text-rose-950 relative overflow-hidden"
                 >
                   <FileQuestion className="mr-2 h-6 w-6" />
                   Report Lost Item
@@ -47,7 +47,7 @@ export default function Home() {
               <Link href="/report-found" className="w-full">
                 <Button 
                   size="lg" 
-                  className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(150,210,200)] hover:shadow-[0_10px_0_rgb(150,210,200)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-teal-200 to-teal-300 text-teal-950 border-b-4 border-teal-400"
+                  className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(150,210,200)] hover:shadow-[0_10px_0_rgb(150,210,200)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-teal-100 to-teal-200 text-teal-950 border-b-4 border-teal-300"
                 >
                   <PlusCircle className="mr-2 h-6 w-6" />
                   Report Found Item
@@ -57,10 +57,10 @@ export default function Home() {
               <Link href="/recent" className="w-full">
                 <Button 
                   size="lg" 
-                  className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(180,180,240)] hover:shadow-[0_10px_0_rgb(180,180,240)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-indigo-200 to-indigo-300 text-indigo-950 border-b-4 border-indigo-400"
+                  className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(180,180,240)] hover:shadow-[0_10px_0_rgb(180,180,240)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-indigo-100 to-indigo-200 text-indigo-950 border-b-4 border-indigo-300"
                 >
                   <History className="mr-2 h-6 w-6" />
-                  Recent Found Items
+                  All Found Items
                 </Button>
               </Link>
             </div>

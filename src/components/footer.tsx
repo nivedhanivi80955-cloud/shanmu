@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -35,7 +36,7 @@ export function Footer() {
             <ul className="space-y-4 text-muted-foreground">
               <li><Link href="/report-lost" className="hover:text-primary transition-colors">Report Lost Item</Link></li>
               <li><Link href="/report-found" className="hover:text-primary transition-colors">Report Found Item</Link></li>
-              <li><Link href="/recent" className="hover:text-primary transition-colors">Recent Finds</Link></li>
+              <li><Link href="/recent" className="hover:text-primary transition-colors">All Found Items</Link></li>
               <li><Link href="/map" className="hover:text-primary transition-colors">Campus Map</Link></li>
             </ul>
           </div>

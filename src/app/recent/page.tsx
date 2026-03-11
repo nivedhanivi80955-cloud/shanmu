@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, PackageSearch, Clock } from "lucide-react";
+import { ArrowLeft, History, Clock } from "lucide-react";
 
 export default function RecentPage() {
   return (
@@ -21,17 +21,17 @@ export default function RecentPage() {
           </Link>
 
           <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-6xl font-black mb-4">Recent Found Items</h1>
+            <h1 className="text-4xl md:text-6xl font-black mb-4">All Found Items</h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Check the latest discoveries on campus. If you see something that belongs to you, follow the claim instructions.
+              Browse through all items discovered on campus. If you see something that belongs to you, follow the claim instructions.
             </p>
           </div>
 
           <div className="flex flex-col items-center justify-center py-20 bg-white/5 backdrop-blur-md rounded-[3rem] border border-white/10">
-            <div className="bg-primary/20 text-primary p-6 rounded-full mb-6">
-              <Clock className="h-12 w-12" />
+            <div className="bg-indigo-500/20 text-indigo-400 p-6 rounded-full mb-6">
+              <History className="h-12 w-12" />
             </div>
-            <h2 className="text-2xl font-bold mb-2">No recent items yet</h2>
+            <h2 className="text-2xl font-bold mb-2">No found items yet</h2>
             <p className="text-muted-foreground">Check back later or report something you've found!</p>
           </div>
         </div>
