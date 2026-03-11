@@ -1,6 +1,7 @@
 import React from "react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { HelpWidget } from "@/components/help-widget";
 import { Button } from "@/components/ui/button";
 import { Search, Plus, Clock, MapPin, Shield } from "lucide-react";
 
@@ -9,7 +10,7 @@ export default function Home() {
     <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
       
-      <main className="flex-1">
+      <main className="flex-1 relative">
         {/* Hero Section */}
         <section className="relative py-24 md:py-36 overflow-hidden bg-primary text-primary-foreground">
           <div className="container mx-auto px-4 relative z-10 text-center">
@@ -72,25 +73,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Community Impact Section */}
-        <section className="py-20 border-y bg-muted/30">
-          <div className="container mx-auto px-4">
-            <div className="flex flex-wrap justify-around items-center gap-12">
-              <div className="text-center">
-                <p className="text-5xl font-black text-primary mb-2">1,240</p>
-                <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Items Recovered</p>
-              </div>
-              <div className="text-center">
-                <p className="text-5xl font-black text-secondary mb-2">85%</p>
-                <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Success Rate</p>
-              </div>
-              <div className="text-center">
-                <p className="text-5xl font-black text-accent mb-2">4,500+</p>
-                <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Active Students</p>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Floating Help Widget */}
+        <HelpWidget />
       </main>
 
       <Footer />
