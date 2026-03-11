@@ -2,7 +2,7 @@ import React from "react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
-import { Search, MapPin, Package, Heart } from "lucide-react";
+import { Search, MapPin, Heart, Plus, Clock } from "lucide-react";
 
 export default function Home() {
   return (
@@ -19,12 +19,18 @@ export default function Home() {
             <p className="text-xl md:text-2xl opacity-90 max-w-2xl mx-auto mb-10 font-medium">
               From lost to found in one place
             </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Button size="lg" variant="secondary" className="font-bold px-8 py-6 text-lg rounded-full">
-                I Lost Something
+            <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
+              <Button size="lg" variant="secondary" className="font-bold px-8 py-6 text-lg rounded-full w-full sm:w-auto">
+                <Search className="mr-2 h-5 w-5" />
+                Report Lost Item
               </Button>
-              <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 font-bold px-8 py-6 text-lg rounded-full">
-                I Found Something
+              <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 font-bold px-8 py-6 text-lg rounded-full w-full sm:w-auto">
+                <Plus className="mr-2 h-5 w-5" />
+                Report Found Item
+              </Button>
+              <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 font-bold px-8 py-6 text-lg rounded-full w-full sm:w-auto">
+                <Clock className="mr-2 h-5 w-5" />
+                Recent Found Items
               </Button>
             </div>
           </div>
