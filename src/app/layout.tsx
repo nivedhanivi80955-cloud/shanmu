@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'My New Project',
-  description: 'Built with Firebase Studio',
+  title: 'CampusFinder | From lost to found in one place',
+  description: 'The ultimate lost and found platform for your campus.',
 };
 
 export default function RootLayout({
