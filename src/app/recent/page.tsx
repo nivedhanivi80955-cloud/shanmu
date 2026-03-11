@@ -79,12 +79,6 @@ export default function RecentPage() {
                 Browse the collection of recovered items. If you recognize something, click to view details and start the verification process.
               </p>
             </div>
-            
-            <Link href="/report-found">
-              <Button size="lg" className="rounded-2xl h-14 px-8 font-bold bg-teal-500 hover:bg-teal-600 text-white shadow-lg shadow-teal-500/20 border-b-4 border-teal-700 active:border-b-0 active:translate-y-1 transition-all">
-                I Found Something
-              </Button>
-            </Link>
           </div>
 
           {loading ? (
