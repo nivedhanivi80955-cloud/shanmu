@@ -14,7 +14,6 @@ import { ArrowLeft, Tag, Info, Calendar, Camera, Phone, Send } from "lucide-reac
 export default function ReportLostPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Logic for submitting would go here
     alert("Report submitted successfully! Keep an eye on your notifications.");
   };
 
@@ -119,7 +118,7 @@ export default function ReportLostPage() {
                   <Button 
                     type="submit"
                     size="lg" 
-                    className="h-16 w-full text-xl font-bold rounded-2xl shadow-[0_8px_0_rgb(180,80,100)] hover:shadow-[0_10px_0_rgb(180,80,100)] active:shadow-none active:translate-y-2 transition-all duration-75 group bg-gradient-to-b from-rose-400 to-rose-500 border-b-4 border-rose-600 text-white"
+                    className="h-16 w-full text-xl font-bold rounded-2xl shadow-[0_8px_0_rgb(220,130,150)] hover:shadow-[0_10px_0_rgb(220,130,150)] active:shadow-none active:translate-y-2 transition-all duration-75 group bg-gradient-to-b from-rose-300 to-rose-400 border-b-4 border-rose-500 text-white"
                   >
                     <Send className="mr-2 h-6 w-6" />
                     Submit Report
