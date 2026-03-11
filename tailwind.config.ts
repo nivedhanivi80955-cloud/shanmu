@@ -1,4 +1,3 @@
-
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -12,7 +11,8 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        headline: ['Outfit', 'sans-serif'],
+        brand: ['Outfit', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {

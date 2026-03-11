@@ -20,7 +20,7 @@ export function Navbar() {
           <div className="bg-primary text-primary-foreground p-2 rounded-2xl shadow-lg shadow-primary/20 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
             <PackageSearch className="h-6 w-6" />
           </div>
-          <div className="text-2xl font-black tracking-tighter text-white">
+          <div className="text-2xl font-brand font-black tracking-tighter text-white">
             CampusFinder
           </div>
         </Link>
@@ -39,11 +39,8 @@ export function Navbar() {
         {/* Actions */}
         <nav className="flex items-center space-x-4 md:ml-8">
           <div className="hidden lg:flex items-center space-x-1">
-            <Link href="/lost-items">
-              <Button variant="ghost" className="text-sm font-bold h-10 px-4 rounded-xl hover:bg-white/10">Lost</Button>
-            </Link>
-            <Link href="/found-items">
-              <Button variant="ghost" className="text-sm font-bold h-10 px-4 rounded-xl hover:bg-white/10">Found</Button>
+            <Link href="/recent">
+              <Button variant="ghost" className="text-sm font-bold h-10 px-4 rounded-xl hover:bg-white/10">All Items</Button>
             </Link>
           </div>
           <Button variant="ghost" size="icon" className="relative rounded-xl h-11 w-11 hover:bg-white/10">

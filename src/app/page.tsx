@@ -1,4 +1,3 @@
-
 import React from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/navbar";
@@ -23,7 +22,7 @@ export default function Home() {
                   <PackageSearch className="h-16 w-16 md:h-20 md:w-20" />
                 </div>
               </div>
-              <h1 className="text-6xl md:text-8xl font-black tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
+              <h1 className="text-6xl md:text-8xl font-brand font-black tracking-tighter mb-4 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
                 CampusFinder
               </h1>
               <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto mb-12 font-medium leading-relaxed">
@@ -78,7 +77,7 @@ export default function Home() {
         <section className="py-32 relative">
           <div className="container mx-auto px-4">
             <div className="text-center mb-20">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">Seamless Recovery</h2>
+              <h2 className="text-4xl md:text-5xl font-brand font-bold mb-6">Seamless Recovery</h2>
               <p className="text-muted-foreground max-w-xl mx-auto text-lg leading-relaxed">We've built a trust-centric platform designed for the unique needs of our campus community.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -86,21 +85,21 @@ export default function Home() {
                 <div className="h-14 w-14 rounded-2xl bg-primary/20 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg shadow-primary/10">
                   <Search className="h-7 w-7" />
                 </div>
-                <h3 className="text-2xl font-bold mb-4">Smart Search</h3>
+                <h3 className="text-2xl font-brand font-bold mb-4">Smart Search</h3>
                 <p className="text-muted-foreground leading-relaxed">AI-powered item matching that helps identify belongings through tags, descriptions, and visual traits.</p>
               </div>
               <div className="group p-8 rounded-[2rem] bg-white/5 border border-white/10 hover:bg-white/10 transition-all hover:-translate-y-2">
                 <div className="h-14 w-14 rounded-2xl bg-secondary/20 text-secondary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg shadow-secondary/10">
                   <MapPin className="h-7 w-7" />
                 </div>
-                <h3 className="text-2xl font-bold mb-4">Live Mapping</h3>
+                <h3 className="text-2xl font-brand font-bold mb-4">Live Mapping</h3>
                 <p className="text-muted-foreground leading-relaxed">Pin precise discovery locations on our interactive campus map to help others retracing their steps.</p>
               </div>
               <div className="group p-8 rounded-[2rem] bg-white/5 border border-white/10 hover:bg-white/10 transition-all hover:-translate-y-2">
                 <div className="h-14 w-14 rounded-2xl bg-accent/20 text-accent flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg shadow-accent/10">
                   <Shield className="h-7 w-7" />
                 </div>
-                <h3 className="text-2xl font-bold mb-4">Secure Handover</h3>
+                <h3 className="text-2xl font-brand font-bold mb-4">Secure Handover</h3>
                 <p className="text-muted-foreground leading-relaxed">Multi-factor verification protocols to ensure every lost item returns to its rightful owner securely.</p>
               </div>
             </div>

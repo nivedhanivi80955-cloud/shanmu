@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -15,7 +14,7 @@ export function Footer() {
               <div className="bg-primary text-primary-foreground p-2 rounded-2xl">
                 <PackageSearch className="h-6 w-6" />
               </div>
-              <h3 className="text-2xl font-black text-white tracking-tighter">CampusFinder</h3>
+              <h3 className="text-2xl font-brand font-black text-white tracking-tighter">CampusFinder</h3>
             </div>
             <p className="text-muted-foreground leading-relaxed mb-8">
               Reuniting the campus community through technology and trust. Faster, safer, and entirely student-driven.
@@ -32,7 +31,7 @@ export function Footer() {
             </div>
           </div>
           <div>
-            <h4 className="font-bold mb-8 text-white text-lg">Platform</h4>
+            <h4 className="font-brand font-bold mb-8 text-white text-lg">Platform</h4>
             <ul className="space-y-4 text-muted-foreground">
               <li><Link href="/report-lost" className="hover:text-primary transition-colors">Report Lost Item</Link></li>
               <li><Link href="/report-found" className="hover:text-primary transition-colors">Report Found Item</Link></li>
@@ -41,7 +40,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="font-bold mb-8 text-white text-lg">Company</h4>
+            <h4 className="font-brand font-bold mb-8 text-white text-lg">Company</h4>
             <ul className="space-y-4 text-muted-foreground">
               <li><Link href="/guidelines" className="hover:text-primary transition-colors">Guidelines</Link></li>
               <li><Link href="/faq" className="hover:text-primary transition-colors">FAQ</Link></li>
@@ -50,7 +49,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="font-bold mb-8 text-white text-lg">Follow Us</h4>
+            <h4 className="font-brand font-bold mb-8 text-white text-lg">Follow Us</h4>
             <div className="flex space-x-4">
               <Link href="#" className="h-12 w-12 flex items-center justify-center bg-white/5 rounded-2xl hover:bg-primary hover:text-white hover:-translate-y-1 transition-all">
                 <Twitter className="h-5 w-5" />
