@@ -1,9 +1,11 @@
+
 import React from "react";
+import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { HelpWidget } from "@/components/help-widget";
 import { Button } from "@/components/ui/button";
-import { Search, Plus, Clock, MapPin, Shield, PackageSearch, ArrowRight } from "lucide-react";
+import { Search, PlusCircle, History, MapPin, Shield, PackageSearch, ArrowRight, FileQuestion } from "lucide-react";
 
 export default function Home() {
   return (
@@ -31,20 +33,22 @@ export default function Home() {
             </div>
             
             <div className="flex flex-col justify-center items-center gap-6 max-w-md mx-auto w-full px-4">
-              <Button 
-                size="lg" 
-                className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(225,150,170)] hover:shadow-[0_10px_0_rgb(225,150,170)] active:shadow-none active:translate-y-2 transition-all duration-75 group bg-gradient-to-b from-rose-300 to-rose-400 border-b-4 border-rose-500 text-rose-950 relative overflow-hidden"
-              >
-                <Search className="mr-2 h-6 w-6" />
-                Report Lost Item
-                <ArrowRight className="ml-2 h-5 w-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-              </Button>
+              <Link href="/report-lost" className="w-full">
+                <Button 
+                  size="lg" 
+                  className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(225,150,170)] hover:shadow-[0_10px_0_rgb(225,150,170)] active:shadow-none active:translate-y-2 transition-all duration-75 group bg-gradient-to-b from-rose-300 to-rose-400 border-b-4 border-rose-500 text-rose-950 relative overflow-hidden"
+                >
+                  <FileQuestion className="mr-2 h-6 w-6" />
+                  Report Lost Item
+                  <ArrowRight className="ml-2 h-5 w-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                </Button>
+              </Link>
               
               <Button 
                 size="lg" 
                 className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(150,210,200)] hover:shadow-[0_10px_0_rgb(150,210,200)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-teal-200 to-teal-300 text-teal-950 border-b-4 border-teal-400"
               >
-                <Plus className="mr-2 h-6 w-6" />
+                <PlusCircle className="mr-2 h-6 w-6" />
                 Report Found Item
               </Button>
               
@@ -52,7 +56,7 @@ export default function Home() {
                 size="lg" 
                 className="h-16 w-full text-lg font-bold rounded-2xl shadow-[0_8px_0_rgb(180,180,240)] hover:shadow-[0_10px_0_rgb(180,180,240)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-indigo-200 to-indigo-300 text-indigo-950 border-b-4 border-indigo-400"
               >
-                <Clock className="mr-2 h-6 w-6" />
+                <History className="mr-2 h-6 w-6" />
                 Recent Found Items
               </Button>
             </div>
