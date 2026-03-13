@@ -6,7 +6,7 @@ import { Facebook, Twitter, Instagram, Github, PackageSearch, Mail, Phone, MapPi
 
 export function Footer() {
   return (
-    <footer className="w-full bg-black/40 border-t border-white/10 py-20 relative overflow-hidden">
+    <footer className="w-full bg-white border-t border-slate-200 py-20 relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           <div className="col-span-1 md:col-span-1">
@@ -14,25 +14,25 @@ export function Footer() {
               <div className="bg-primary text-primary-foreground p-2 rounded-2xl">
                 <PackageSearch className="h-6 w-6" />
               </div>
-              <h3 className="text-2xl font-brand font-black text-white tracking-tighter">CampusFinder</h3>
+              <h3 className="text-2xl font-brand font-black text-slate-900 tracking-tighter">CampusFinder</h3>
             </div>
-            <p className="text-muted-foreground leading-relaxed mb-8">
+            <p className="text-slate-500 leading-relaxed mb-8">
               Reuniting the campus community through technology and trust. Faster, safer, and entirely student-driven.
             </p>
             <div className="space-y-4">
-              <div className="flex items-center text-sm text-muted-foreground hover:text-white transition-colors cursor-pointer">
+              <div className="flex items-center text-sm text-slate-600 hover:text-primary transition-colors cursor-pointer">
                 <MapPin className="h-5 w-5 mr-3 text-primary" />
                 Student Union Center, East Wing
               </div>
-              <div className="flex items-center text-sm text-muted-foreground hover:text-white transition-colors cursor-pointer">
+              <div className="flex items-center text-sm text-slate-600 hover:text-primary transition-colors cursor-pointer">
                 <Mail className="h-5 w-5 mr-3 text-primary" />
                 support@campusfinder.edu
               </div>
             </div>
           </div>
           <div>
-            <h4 className="font-brand font-bold mb-8 text-white text-lg">Platform</h4>
-            <ul className="space-y-4 text-muted-foreground">
+            <h4 className="font-brand font-bold mb-8 text-slate-900 text-lg">Platform</h4>
+            <ul className="space-y-4 text-slate-500">
               <li><Link href="/report-lost" className="hover:text-primary transition-colors">Report Lost Item</Link></li>
               <li><Link href="/report-found" className="hover:text-primary transition-colors">Report Found Item</Link></li>
               <li><Link href="/recent" className="hover:text-primary transition-colors">All Found Items</Link></li>
@@ -40,8 +40,8 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="font-brand font-bold mb-8 text-white text-lg">Company</h4>
-            <ul className="space-y-4 text-muted-foreground">
+            <h4 className="font-brand font-bold mb-8 text-slate-900 text-lg">Company</h4>
+            <ul className="space-y-4 text-slate-500">
               <li><Link href="/guidelines" className="hover:text-primary transition-colors">Guidelines</Link></li>
               <li><Link href="/faq" className="hover:text-primary transition-colors">FAQ</Link></li>
               <li><Link href="/contact" className="hover:text-primary transition-colors">Support</Link></li>
@@ -49,34 +49,29 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="font-brand font-bold mb-8 text-white text-lg">Follow Us</h4>
+            <h4 className="font-brand font-bold mb-8 text-slate-900 text-lg">Follow Us</h4>
             <div className="flex space-x-4">
-              <Link href="#" className="h-12 w-12 flex items-center justify-center bg-white/5 rounded-2xl hover:bg-primary hover:text-white hover:-translate-y-1 transition-all">
+              <Link href="#" className="h-12 w-12 flex items-center justify-center bg-slate-50 rounded-2xl hover:bg-primary hover:text-white hover:-translate-y-1 transition-all">
                 <Twitter className="h-5 w-5" />
               </Link>
-              <Link href="#" className="h-12 w-12 flex items-center justify-center bg-white/5 rounded-2xl hover:bg-primary hover:text-white hover:-translate-y-1 transition-all">
+              <Link href="#" className="h-12 w-12 flex items-center justify-center bg-slate-50 rounded-2xl hover:bg-primary hover:text-white hover:-translate-y-1 transition-all">
                 <Instagram className="h-5 w-5" />
               </Link>
-              <Link href="#" className="h-12 w-12 flex items-center justify-center bg-white/5 rounded-2xl hover:bg-primary hover:text-white hover:-translate-y-1 transition-all">
+              <Link href="#" className="h-12 w-12 flex items-center justify-center bg-slate-50 rounded-2xl hover:bg-primary hover:text-white hover:-translate-y-1 transition-all">
                 <Github className="h-5 w-5" />
               </Link>
             </div>
-            <p className="mt-8 text-sm text-muted-foreground italic">
-              Empowering student connections since 2024.
-            </p>
           </div>
         </div>
-        <div className="border-t border-white/5 pt-10 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-muted-foreground">
+        <div className="border-t border-slate-100 pt-10 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-slate-400">
           <p>© {new Date().getFullYear()} CampusFinder. Built with ❤️ for Students.</p>
           <div className="flex space-x-8">
-            <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
-            <Link href="/security" className="hover:text-white transition-colors">Security</Link>
+            <Link href="/terms" className="hover:text-slate-600 transition-colors">Terms</Link>
+            <Link href="/privacy" className="hover:text-slate-600 transition-colors">Privacy</Link>
+            <Link href="/security" className="hover:text-slate-600 transition-colors">Security</Link>
           </div>
         </div>
       </div>
-      {/* Footer background glow */}
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] -z-10" />
     </footer>
   );
 }

@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 
 export function Navbar() {
   return (
-    <header className="fixed top-0 z-50 w-full bg-background/60 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/20">
+    <header className="fixed top-0 z-50 w-full bg-white/80 backdrop-blur-xl border-b border-slate-200 shadow-sm">
       <div className="container mx-auto flex h-20 items-center px-4 md:px-6">
         {/* Mobile Menu */}
         <Button variant="ghost" size="icon" className="mr-2 md:hidden rounded-xl">
@@ -20,32 +20,31 @@ export function Navbar() {
           <div className="bg-primary text-primary-foreground p-2 rounded-2xl shadow-lg shadow-primary/20 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
             <PackageSearch className="h-6 w-6" />
           </div>
-          <div className="text-2xl font-brand font-black tracking-tighter text-white">
+          <div className="text-2xl font-brand font-black tracking-tighter text-slate-900">
             CampusFinder
           </div>
         </Link>
 
         {/* Search Bar */}
         <div className="relative flex-1 max-w-md mx-auto hidden md:block group">
-          <div className="absolute inset-0 bg-primary/20 blur opacity-0 group-focus-within:opacity-100 transition-opacity rounded-2xl" />
           <Input
             type="search"
             placeholder="Search items..."
-            className="relative w-full bg-white/5 border-white/10 focus-visible:ring-primary h-12 rounded-2xl pl-12"
+            className="relative w-full bg-slate-50 border-slate-200 focus-visible:ring-primary h-12 rounded-2xl pl-12"
           />
-          <Search className="absolute left-4 top-3.5 h-5 w-5 text-muted-foreground" />
+          <Search className="absolute left-4 top-3.5 h-5 w-5 text-slate-400" />
         </div>
 
         {/* Actions */}
         <nav className="flex items-center space-x-4 md:ml-8">
           <div className="hidden lg:flex items-center space-x-1">
             <Link href="/recent">
-              <Button variant="ghost" className="text-sm font-bold h-10 px-4 rounded-xl hover:bg-white/10">All Items</Button>
+              <Button variant="ghost" className="text-sm font-bold h-10 px-4 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-primary transition-colors">All Items</Button>
             </Link>
           </div>
-          <Button variant="ghost" size="icon" className="relative rounded-xl h-11 w-11 hover:bg-white/10">
-            <Bell className="h-5 w-5" />
-            <span className="absolute top-3 right-3 w-2.5 h-2.5 bg-accent rounded-full border-2 border-background animate-pulse" />
+          <Button variant="ghost" size="icon" className="relative rounded-xl h-11 w-11 hover:bg-slate-100 transition-colors">
+            <Bell className="h-5 w-5 text-slate-600" />
+            <span className="absolute top-3 right-3 w-2.5 h-2.5 bg-accent rounded-full border-2 border-white animate-pulse" />
           </Button>
         </nav>
       </div>
