@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -26,18 +25,33 @@ export default function ReportFoundPage() {
   const { user } = useUser();
   const router = useRouter();
 
+  // Get today's date in YYYY-MM-DD format for validation
+  const today = new Date().toISOString().split('T')[0];
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!db) return;
 
-    setIsSubmitting(true);
     const formData = new FormData(e.currentTarget);
+    const dateFound = formData.get("dateFound") as string;
+
+    // Validation: Date cannot be in the future
+    if (dateFound > today) {
+      toast({
+        variant: "destructive",
+        title: "Invalid Date",
+        description: "The discovery date cannot be in the future.",
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
     const itemData = {
       itemName: formData.get("itemName"),
       description: formData.get("description"),
       location: formData.get("location"),
       category: category,
-      dateFound: formData.get("dateFound"),
+      dateFound: dateFound,
       contact: formData.get("contact"),
       userId: user?.uid || "anonymous",
       createdAt: serverTimestamp(),
@@ -164,6 +178,7 @@ export default function ReportFoundPage() {
                       id="dateFound" 
                       name="dateFound"
                       type="date"
+                      max={today}
                       className="h-12 bg-slate-50 border-slate-200 focus:ring-primary rounded-xl"
                       required
                     />
