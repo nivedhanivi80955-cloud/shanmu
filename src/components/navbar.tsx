@@ -1,8 +1,10 @@
+
 "use client";
 
 import React from "react";
 import Link from "next/link";
-import { Search, Menu, Bell, PackageSearch, LogIn, LogOut, User } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Search, Menu, Bell, PackageSearch, LogIn, LogOut, User, LayoutDashboard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth, useUser } from "@/firebase";
@@ -21,6 +23,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 export function Navbar() {
   const auth = useAuth();
   const { user, loading } = useUser();
+  const router = useRouter();
 
   const handleLogin = async () => {
     if (!auth) return;
@@ -31,6 +34,7 @@ export function Navbar() {
         title: "Welcome back!",
         description: "You've successfully signed in.",
       });
+      router.push("/dashboard");
     } catch (error) {
       toast({
         variant: "destructive",
@@ -48,6 +52,7 @@ export function Navbar() {
         title: "Signed out",
         description: "See you again soon!",
       });
+      router.push("/");
     } catch (error) {
       toast({
         variant: "destructive",
@@ -118,8 +123,11 @@ export function Navbar() {
                     </div>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
+                  <DropdownMenuItem className="rounded-xl mx-1 my-1 cursor-pointer font-bold text-slate-600" onClick={() => router.push("/dashboard")}>
+                    <LayoutDashboard className="mr-2 h-4 w-4" /> Dashboard
+                  </DropdownMenuItem>
                   <DropdownMenuItem className="rounded-xl mx-1 my-1 cursor-pointer font-bold text-slate-600">
-                    <User className="mr-2 h-4 w-4" /> My Reports
+                    <User className="mr-2 h-4 w-4" /> Profile Info
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleLogout} className="rounded-xl mx-1 my-1 cursor-pointer font-bold text-rose-500 focus:text-rose-500">
