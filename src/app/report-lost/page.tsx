@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -21,12 +21,16 @@ import { FirestorePermissionError, type SecurityRuleContext } from "@/firebase/e
 export default function ReportLostPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [category, setCategory] = useState("Other");
+  const [today, setToday] = useState("");
   const db = useFirestore();
   const { user } = useUser();
   const router = useRouter();
 
-  // Get today's date in YYYY-MM-DD format for validation
-  const today = new Date().toISOString().split('T')[0];
+  useEffect(() => {
+    // Get local date in YYYY-MM-DD format
+    const localToday = new Date().toLocaleDateString('en-CA');
+    setToday(localToday);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
