@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -61,32 +60,32 @@ export function Navbar() {
     <header className="fixed top-0 z-50 w-full bg-white/80 backdrop-blur-xl border-b border-slate-200 shadow-sm">
       <div className="container mx-auto flex h-20 items-center px-4 md:px-6">
         {/* Mobile Menu */}
-        <Button variant="ghost" size="icon" className="mr-2 md:hidden rounded-xl">
+        <Button variant="ghost" size="icon" className="mr-2 md:hidden rounded-xl shrink-0">
           <Menu className="h-6 w-6" />
         </Button>
 
         {/* Logo */}
-        <Link href="/" className="flex items-center space-x-3 mr-8 group">
+        <Link href="/" className="flex items-center space-x-3 mr-4 lg:mr-8 group shrink-0">
           <div className="bg-primary text-primary-foreground p-2 rounded-2xl shadow-lg shadow-primary/20 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
             <PackageSearch className="h-6 w-6" />
           </div>
-          <div className="text-2xl font-brand font-black tracking-tighter text-slate-900">
+          <div className="text-xl lg:text-2xl font-brand font-black tracking-tighter text-slate-900 hidden sm:block">
             CampusFinder
           </div>
         </Link>
 
         {/* Search Bar */}
-        <div className="relative flex-1 max-w-md mx-auto hidden md:block group">
+        <div className="relative flex-1 max-w-md mx-auto hidden md:block group px-4">
           <Input
             type="search"
             placeholder="Search items..."
-            className="relative w-full bg-slate-50 border-slate-200 focus-visible:ring-primary h-12 rounded-2xl pl-12"
+            className="relative w-full bg-slate-50 border-slate-200 focus-visible:ring-primary h-11 rounded-2xl pl-12"
           />
-          <Search className="absolute left-4 top-3.5 h-5 w-5 text-slate-400" />
+          <Search className="absolute left-8 top-3 h-5 w-5 text-slate-400" />
         </div>
 
         {/* Actions */}
-        <nav className="flex items-center space-x-4 md:ml-8">
+        <nav className="flex items-center space-x-2 lg:space-x-4 md:ml-4 lg:ml-8 shrink-0">
           <div className="hidden lg:flex items-center space-x-1">
             <Link href="/recent">
               <Button variant="ghost" className="text-sm font-bold h-10 px-4 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-primary transition-colors">All Items</Button>
@@ -129,9 +128,9 @@ export function Navbar() {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <Button onClick={handleLogin} variant="outline" className="rounded-xl font-bold border-slate-200 hover:bg-slate-50 text-slate-700">
+              <Button onClick={handleLogin} variant="outline" className="rounded-xl font-bold border-slate-200 hover:bg-slate-50 text-slate-700 h-11 px-4">
                 <LogIn className="mr-2 h-4 w-4" />
-                Sign In
+                <span className="hidden sm:inline">Sign In</span>
               </Button>
             )
           )}
