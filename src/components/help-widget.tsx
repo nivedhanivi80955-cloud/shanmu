@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -39,16 +40,18 @@ export function HelpWidget() {
                 </div>
               </button>
             </Link>
-            <button className="w-full flex items-center space-x-3 p-3 hover:bg-muted rounded-xl transition-colors text-left group">
-              <div className="p-2 bg-primary/10 text-primary rounded-lg group-hover:bg-primary group-hover:text-white transition-colors">
-                <MessageCircle className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="font-bold text-sm font-brand text-slate-900">Contact Support</p>
-                <p className="text-xs text-muted-foreground font-brand">Talk to a student moderator</p>
-              </div>
-            </button>
-            <Link href="/guidelines#item-2" className="block">
+            <Link href="/contact" className="block">
+              <button className="w-full flex items-center space-x-3 p-3 hover:bg-muted rounded-xl transition-colors text-left group">
+                <div className="p-2 bg-primary/10 text-primary rounded-lg group-hover:bg-primary group-hover:text-white transition-colors">
+                  <MessageCircle className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="font-bold text-sm font-brand text-slate-900">Contact Support</p>
+                  <p className="text-xs text-muted-foreground font-brand">Talk to a student moderator</p>
+                </div>
+              </button>
+            </Link>
+            <Link href="/guidelines#privacy" className="block">
               <button className="w-full flex items-center space-x-3 p-3 hover:bg-muted rounded-xl transition-colors text-left group">
                 <div className="p-2 bg-accent/10 text-accent rounded-lg group-hover:bg-accent group-hover:text-white transition-colors">
                   <Shield className="h-5 w-5" />

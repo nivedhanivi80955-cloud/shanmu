@@ -1,12 +1,62 @@
+
 "use client";
 
 import React from "react";
 import Link from "next/link";
-import { Search, Menu, Bell, PackageSearch } from "lucide-react";
+import { Search, Menu, Bell, PackageSearch, LogIn, LogOut, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useAuth, useUser } from "@/firebase";
+import { signInWithPopup, GoogleAuthProvider, signOut } from "firebase/auth";
+import { toast } from "@/hooks/use-toast";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export function Navbar() {
+  const auth = useAuth();
+  const { user, loading } = useUser();
+
+  const handleLogin = async () => {
+    if (!auth) return;
+    const provider = new GoogleAuthProvider();
+    try {
+      await signInWithPopup(auth, provider);
+      toast({
+        title: "Welcome back!",
+        description: "You've successfully signed in.",
+      });
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Sign in failed",
+        description: "Please try again later.",
+      });
+    }
+  };
+
+  const handleLogout = async () => {
+    if (!auth) return;
+    try {
+      await signOut(auth);
+      toast({
+        title: "Signed out",
+        description: "See you again soon!",
+      });
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Logout failed",
+      });
+    }
+  };
+
   return (
     <header className="fixed top-0 z-50 w-full bg-white/80 backdrop-blur-xl border-b border-slate-200 shadow-sm">
       <div className="container mx-auto flex h-20 items-center px-4 md:px-6">
@@ -42,10 +92,49 @@ export function Navbar() {
               <Button variant="ghost" className="text-sm font-bold h-10 px-4 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-primary transition-colors">All Items</Button>
             </Link>
           </div>
-          <Button variant="ghost" size="icon" className="relative rounded-xl h-11 w-11 hover:bg-slate-100 transition-colors">
+          
+          <Button variant="ghost" size="icon" className="relative rounded-xl h-11 w-11 hover:bg-slate-100 transition-colors hidden sm:flex">
             <Bell className="h-5 w-5 text-slate-600" />
             <span className="absolute top-3 right-3 w-2.5 h-2.5 bg-accent rounded-full border-2 border-white animate-pulse" />
           </Button>
+
+          {!loading && (
+            user ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="relative h-11 w-11 rounded-full p-0 overflow-hidden ring-2 ring-slate-100 hover:ring-primary transition-all">
+                    <Avatar className="h-full w-full">
+                      <AvatarImage src={user.photoURL || ""} alt={user.displayName || "User"} />
+                      <AvatarFallback className="bg-primary/10 text-primary font-bold">
+                        {user.displayName?.charAt(0) || <User className="h-5 w-5" />}
+                      </AvatarFallback>
+                    </Avatar>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56 mt-2 rounded-2xl border-slate-200 shadow-xl" align="end">
+                  <DropdownMenuLabel className="font-brand font-bold px-4 py-3">
+                    <div className="flex flex-col space-y-1">
+                      <p className="text-sm text-slate-900 leading-none">{user.displayName}</p>
+                      <p className="text-xs text-slate-500 font-normal leading-none">{user.email}</p>
+                    </div>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem className="rounded-xl mx-1 my-1 cursor-pointer font-bold text-slate-600">
+                    <User className="mr-2 h-4 w-4" /> My Reports
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={handleLogout} className="rounded-xl mx-1 my-1 cursor-pointer font-bold text-rose-500 focus:text-rose-500">
+                    <LogOut className="mr-2 h-4 w-4" /> Log out
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Button onClick={handleLogin} variant="outline" className="rounded-xl font-bold border-slate-200 hover:bg-slate-50 text-slate-700">
+                <LogIn className="mr-2 h-4 w-4" />
+                Sign In
+              </Button>
+            )
+          )}
         </nav>
       </div>
     </header>

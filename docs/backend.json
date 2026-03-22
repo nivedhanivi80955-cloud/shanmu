@@ -13,6 +13,7 @@
         "dateFound": { "type": "string", "format": "date" },
         "contact": { "type": "string" },
         "imageUrl": { "type": "string" },
+        "userId": { "type": "string" },
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["itemName", "description", "location", "category", "dateFound", "contact"]
@@ -29,9 +30,24 @@
         "dateLost": { "type": "string", "format": "date" },
         "contact": { "type": "string" },
         "imageUrl": { "type": "string" },
+        "userId": { "type": "string" },
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["itemName", "description", "location", "category", "dateLost", "contact"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "A support request from a student.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "message"]
     }
   },
   "auth": {
@@ -45,6 +61,10 @@
     "/lost_items/{itemId}": {
       "schema": { "$ref": "#/entities/LostItem" },
       "description": "Collection of items reported lost on campus."
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Collection of student support requests."
     }
   }
 }

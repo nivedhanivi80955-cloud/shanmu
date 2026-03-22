@@ -13,7 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ArrowLeft, PlusCircle, Info, Calendar, Phone, Send, MapPin, Loader2, Layers } from "lucide-react";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
-import { useFirestore } from "@/firebase";
+import { useFirestore, useUser } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { toast } from "@/hooks/use-toast";
 import { errorEmitter } from "@/firebase/error-emitter";
@@ -23,6 +23,7 @@ export default function ReportFoundPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [category, setCategory] = useState("Other");
   const db = useFirestore();
+  const { user } = useUser();
   const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -38,6 +39,7 @@ export default function ReportFoundPage() {
       category: category,
       dateFound: formData.get("dateFound"),
       contact: formData.get("contact"),
+      userId: user?.uid || "anonymous",
       createdAt: serverTimestamp(),
     };
     
@@ -66,24 +68,24 @@ export default function ReportFoundPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-slate-50">
       <Navbar />
       
-      <main className="flex-1 pt-32 pb-20 relative text-white">
+      <main className="flex-1 pt-32 pb-20 relative">
         <div className="container mx-auto px-4 max-w-2xl relative z-10">
-          <Link href="/" className="inline-flex items-center text-muted-foreground hover:text-white mb-8 transition-colors group">
+          <Link href="/" className="inline-flex items-center text-slate-500 hover:text-primary mb-8 transition-colors group">
             <ArrowLeft className="mr-2 h-4 w-4 group-hover:-translate-x-1 transition-transform" />
             Back to Home
           </Link>
 
-          <Card className="bg-white/5 backdrop-blur-xl border-white/10 shadow-2xl rounded-[2.5rem] overflow-hidden">
-            <CardHeader className="p-8 md:p-12 text-center border-b border-white/5">
-              <div className="mx-auto w-16 h-16 bg-teal-500/20 text-teal-400 rounded-2xl flex items-center justify-center mb-6">
+          <Card className="bg-white border-slate-200 shadow-xl rounded-[2.5rem] overflow-hidden">
+            <CardHeader className="p-8 md:p-12 text-center border-b border-slate-50">
+              <div className="mx-auto w-16 h-16 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center mb-6">
                 <PlusCircle className="h-8 w-8" />
               </div>
-              <CardTitle className="text-3xl md:text-4xl font-bold mb-2 font-brand">Report Found Item</CardTitle>
-              <CardDescription className="text-muted-foreground text-lg font-brand">
-                Found something? Help it find its way home.
+              <CardTitle className="text-3xl md:text-4xl font-brand font-black text-slate-900">Report Found Item</CardTitle>
+              <CardDescription className="text-slate-500 text-lg font-brand">
+                Help a student reunite with their belongings.
               </CardDescription>
             </CardHeader>
             
@@ -91,29 +93,29 @@ export default function ReportFoundPage() {
               <form onSubmit={handleSubmit} className="space-y-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-3">
-                    <Label htmlFor="itemName" className="text-base font-semibold text-white flex items-center font-brand">
-                      <PlusCircle className="mr-2 h-4 w-4 text-teal-400" />
+                    <Label htmlFor="itemName" className="text-sm font-bold text-slate-700 flex items-center">
+                      <PlusCircle className="mr-2 h-4 w-4 text-teal-500" />
                       Item Name
                     </Label>
                     <Input 
                       id="itemName" 
                       name="itemName"
                       placeholder="e.g. Black Umbrella" 
-                      className="h-12 bg-white/5 border-white/10 focus:ring-teal-500 rounded-xl"
+                      className="h-12 bg-slate-50 border-slate-200 focus:ring-primary rounded-xl"
                       required
                     />
                   </div>
 
                   <div className="space-y-3">
-                    <Label className="text-base font-semibold text-white flex items-center font-brand">
-                      <Layers className="mr-2 h-4 w-4 text-teal-400" />
+                    <Label className="text-sm font-bold text-slate-700 flex items-center">
+                      <Layers className="mr-2 h-4 w-4 text-teal-500" />
                       Category
                     </Label>
                     <Select value={category} onValueChange={setCategory}>
-                      <SelectTrigger className="h-12 bg-white/5 border-white/10 rounded-xl text-white">
+                      <SelectTrigger className="h-12 bg-slate-50 border-slate-200 rounded-xl text-slate-900">
                         <SelectValue placeholder="Select category" />
                       </SelectTrigger>
-                      <SelectContent className="bg-zinc-900 border-white/10 text-white">
+                      <SelectContent className="bg-white border-slate-200 text-slate-900">
                         <SelectItem value="Electronics">Electronics</SelectItem>
                         <SelectItem value="Keys">Keys</SelectItem>
                         <SelectItem value="Accessories">Accessories</SelectItem>
@@ -125,58 +127,58 @@ export default function ReportFoundPage() {
                 </div>
 
                 <div className="space-y-3">
-                  <Label htmlFor="description" className="text-base font-semibold text-white flex items-center font-brand">
-                    <Info className="mr-2 h-4 w-4 text-teal-400" />
+                  <Label htmlFor="description" className="text-sm font-bold text-slate-700 flex items-center">
+                    <Info className="mr-2 h-4 w-4 text-teal-500" />
                     Item Description
                   </Label>
                   <Textarea 
                     id="description" 
                     name="description"
                     placeholder="Details: Brand, Colour, Special Marks" 
-                    className="min-h-[120px] bg-white/5 border-white/10 focus:ring-teal-500 rounded-xl resize-none"
+                    className="min-h-[120px] bg-slate-50 border-slate-200 focus:ring-primary rounded-xl resize-none"
                     required
                   />
                 </div>
 
                 <div className="space-y-3">
-                  <Label htmlFor="location" className="text-base font-semibold text-white flex items-center font-brand">
-                    <MapPin className="mr-2 h-4 w-4 text-teal-400" />
+                  <Label htmlFor="location" className="text-sm font-bold text-slate-700 flex items-center">
+                    <MapPin className="mr-2 h-4 w-4 text-teal-500" />
                     Where was it found?
                   </Label>
                   <Input 
                     id="location" 
                     name="location"
                     placeholder="e.g. Library Level 3" 
-                    className="h-12 bg-white/5 border-white/10 focus:ring-teal-500 rounded-xl"
+                    className="h-12 bg-slate-50 border-slate-200 focus:ring-primary rounded-xl"
                     required
                   />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-3">
-                    <Label htmlFor="dateFound" className="text-base font-semibold text-white flex items-center font-brand">
-                      <Calendar className="mr-2 h-4 w-4 text-teal-400" />
+                    <Label htmlFor="dateFound" className="text-sm font-bold text-slate-700 flex items-center">
+                      <Calendar className="mr-2 h-4 w-4 text-teal-500" />
                       Date Found
                     </Label>
                     <Input 
                       id="dateFound" 
                       name="dateFound"
                       type="date"
-                      className="h-12 bg-white/5 border-white/10 focus:ring-teal-500 rounded-xl text-white"
+                      className="h-12 bg-slate-50 border-slate-200 focus:ring-primary rounded-xl"
                       required
                     />
                   </div>
 
                   <div className="space-y-3">
-                    <Label htmlFor="contact" className="text-base font-semibold text-white flex items-center font-brand">
-                      <Phone className="mr-2 h-4 w-4 text-teal-400" />
-                      Your Contact Info
+                    <Label htmlFor="contact" className="text-sm font-bold text-slate-700 flex items-center">
+                      <Phone className="mr-2 h-4 w-4 text-teal-500" />
+                      Contact Info
                     </Label>
                     <Input 
                       id="contact" 
                       name="contact"
                       placeholder="Email or Phone" 
-                      className="h-12 bg-white/5 border-white/10 focus:ring-teal-500 rounded-xl"
+                      className="h-12 bg-slate-50 border-slate-200 focus:ring-primary rounded-xl"
                       required
                     />
                   </div>
@@ -187,7 +189,7 @@ export default function ReportFoundPage() {
                     type="submit"
                     size="lg" 
                     disabled={isSubmitting}
-                    className="h-16 w-full text-xl font-bold rounded-2xl shadow-[0_8px_0_rgb(80,180,170)] hover:shadow-[0_10px_0_rgb(80,180,170)] active:shadow-none active:translate-y-2 transition-all duration-75 bg-gradient-to-b from-teal-300 to-teal-400 text-white border-b-4 border-teal-500"
+                    className="h-16 w-full text-xl font-bold rounded-2xl shadow-[0_8px_0_#0d9488] hover:shadow-[0_10px_0_#0d9488] active:shadow-none active:translate-y-2 transition-all duration-75 bg-teal-500 text-white"
                   >
                     {isSubmitting ? (
                       <Loader2 className="mr-2 h-6 w-6 animate-spin" />
