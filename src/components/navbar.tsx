@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -62,51 +61,56 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 z-50 w-full bg-white/80 backdrop-blur-xl border-b border-slate-200 shadow-sm">
-      <div className="container mx-auto flex h-20 items-center px-4 md:px-6">
-        {/* Mobile Menu */}
-        <Button variant="ghost" size="icon" className="mr-2 md:hidden rounded-xl shrink-0">
-          <Menu className="h-6 w-6" />
-        </Button>
+    <header className="fixed top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+      <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
+        <div className="flex items-center">
+          {/* Mobile Menu */}
+          <Button variant="ghost" size="icon" className="mr-2 md:hidden rounded-xl shrink-0">
+            <Menu className="h-6 w-6" />
+          </Button>
 
-        {/* Logo */}
-        <Link href="/" className="flex items-center space-x-3 mr-4 lg:mr-8 group shrink-0">
-          <div className="bg-primary text-primary-foreground p-2 rounded-2xl shadow-lg shadow-primary/20 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
-            <PackageSearch className="h-6 w-6" />
-          </div>
-          <div className="text-xl lg:text-2xl font-brand font-black tracking-tighter text-slate-900 hidden sm:block">
-            CampusFinder
-          </div>
-        </Link>
+          {/* Logo */}
+          <Link href="/" className="flex items-center space-x-2 mr-4 lg:mr-8 group shrink-0">
+            <div className="bg-primary text-primary-foreground p-2 rounded-xl shadow-lg shadow-primary/20 group-hover:scale-105 transition-all duration-300">
+              <PackageSearch className="h-6 w-6" />
+            </div>
+            <div className="text-xl font-brand font-black tracking-tighter text-slate-900 hidden sm:block">
+              CampusFinder
+            </div>
+          </Link>
+        </div>
 
-        {/* Search Bar */}
-        <div className="relative flex-1 max-w-md mx-auto hidden md:block group px-4">
+        {/* Search Bar - Hidden on small mobile to avoid overlap */}
+        <div className="relative flex-1 max-w-md mx-4 hidden md:block group">
           <Input
             type="search"
-            placeholder="Search items..."
-            className="relative w-full bg-slate-50 border-slate-200 focus-visible:ring-primary h-11 rounded-2xl pl-12"
+            placeholder="Search for items..."
+            className="w-full bg-slate-50 border-slate-200 focus-visible:ring-primary h-11 rounded-2xl pl-11"
           />
-          <Search className="absolute left-8 top-3 h-5 w-5 text-slate-400" />
+          <Search className="absolute left-4 top-3 h-5 w-5 text-slate-400" />
         </div>
 
         {/* Actions */}
-        <nav className="flex items-center space-x-2 lg:space-x-4 md:ml-4 lg:ml-8 shrink-0">
-          <div className="hidden lg:flex items-center space-x-1">
+        <nav className="flex items-center space-x-3 shrink-0">
+          <div className="hidden lg:flex items-center space-x-1 mr-2">
             <Link href="/recent">
-              <Button variant="ghost" className="text-sm font-bold h-10 px-4 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-primary transition-colors">All Items</Button>
+              <Button variant="ghost" className="text-sm font-bold h-10 px-4 rounded-xl text-slate-600 hover:text-primary transition-colors">History</Button>
+            </Link>
+            <Link href="/guidelines">
+              <Button variant="ghost" className="text-sm font-bold h-10 px-4 rounded-xl text-slate-600 hover:text-primary transition-colors">Guidelines</Button>
             </Link>
           </div>
           
-          <Button variant="ghost" size="icon" className="relative rounded-xl h-11 w-11 hover:bg-slate-100 transition-colors hidden sm:flex">
+          <Button variant="ghost" size="icon" className="relative rounded-xl h-10 w-10 hover:bg-slate-100 transition-colors hidden sm:flex">
             <Bell className="h-5 w-5 text-slate-600" />
-            <span className="absolute top-3 right-3 w-2.5 h-2.5 bg-accent rounded-full border-2 border-white animate-pulse" />
+            <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-rose-500 rounded-full border-2 border-white" />
           </Button>
 
           {!loading && (
             user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="relative h-11 w-11 rounded-full p-0 overflow-hidden ring-2 ring-slate-100 hover:ring-primary transition-all">
+                  <Button variant="ghost" className="relative h-10 w-10 rounded-full p-0 overflow-hidden ring-2 ring-slate-100 hover:ring-primary transition-all">
                     <Avatar className="h-full w-full">
                       <AvatarImage src={user.photoURL || ""} alt={user.displayName || "User"} />
                       <AvatarFallback className="bg-primary/10 text-primary font-bold">
@@ -127,7 +131,7 @@ export function Navbar() {
                     <LayoutDashboard className="mr-2 h-4 w-4" /> Dashboard
                   </DropdownMenuItem>
                   <DropdownMenuItem className="rounded-xl mx-1 my-1 cursor-pointer font-bold text-slate-600">
-                    <User className="mr-2 h-4 w-4" /> Profile Info
+                    <User className="mr-2 h-4 w-4" /> My Reports
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleLogout} className="rounded-xl mx-1 my-1 cursor-pointer font-bold text-rose-500 focus:text-rose-500">
@@ -136,9 +140,9 @@ export function Navbar() {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <Button onClick={handleLogin} variant="outline" className="rounded-xl font-bold border-slate-200 hover:bg-slate-50 text-slate-700 h-11 px-4">
+              <Button onClick={handleLogin} className="rounded-xl font-bold bg-primary text-white hover:bg-primary/90 h-10 px-5 shadow-lg shadow-primary/20">
                 <LogIn className="mr-2 h-4 w-4" />
-                <span className="hidden sm:inline">Sign In</span>
+                Sign In
               </Button>
             )
           )}
